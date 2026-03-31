@@ -55,10 +55,137 @@
         },
         "savedAt": "2026-02-12T05:21:09.192Z",
         "lastSentAt": null,
-        "lastSendStatus": null,
-        "lastSendError": null,
+        "lastSendStatus": "failed",
+        "lastSendError": "queryA ETIMEOUT smtp.gmail.com",
         "lastEventSignature": null,
-        "deliveryHistory": []
+        "deliveryHistory": [
+          {
+            "sentAt": "2026-02-25T03:12:29.896Z",
+            "status": "failed",
+            "severity": "Low",
+            "host": "Digi62",
+            "message": "ffmpeg adapter2 error = 234",
+            "frequency": "Instant",
+            "error": "queryA ETIMEOUT smtp.gmail.com"
+          },
+          {
+            "sentAt": "2026-02-25T03:10:31.947Z",
+            "status": "failed",
+            "severity": "Low",
+            "host": "Digi62",
+            "message": "ffmpeg adapter2 error = 234",
+            "frequency": "Instant",
+            "error": "queryA ETIMEOUT smtp.gmail.com"
+          },
+          {
+            "sentAt": "2026-02-25T03:08:41.004Z",
+            "status": "failed",
+            "severity": "Low",
+            "host": "Digi62",
+            "message": "ffmpeg adapter2 error = 234",
+            "frequency": "Instant",
+            "error": "queryA ETIMEOUT smtp.gmail.com"
+          },
+          {
+            "sentAt": "2026-02-25T03:06:28.862Z",
+            "status": "failed",
+            "severity": "Low",
+            "host": "Digi62",
+            "message": "ffmpeg adapter2 error = 234",
+            "frequency": "Instant",
+            "error": "queryA ETIMEOUT smtp.gmail.com"
+          },
+          {
+            "sentAt": "2026-02-25T03:04:25.825Z",
+            "status": "failed",
+            "severity": "Low",
+            "host": "Digi62",
+            "message": "ffmpeg adapter2 error = 234",
+            "frequency": "Instant",
+            "error": "queryA ETIMEOUT smtp.gmail.com"
+          },
+          {
+            "sentAt": "2026-02-25T03:03:26.805Z",
+            "status": "failed",
+            "severity": "Low",
+            "host": "Digi62",
+            "message": "ffmpeg adapter2 error = 234",
+            "frequency": "Instant",
+            "error": "queryA ETIMEOUT smtp.gmail.com"
+          },
+          {
+            "sentAt": "2026-02-25T03:02:29.984Z",
+            "status": "failed",
+            "severity": "Low",
+            "host": "Digi62",
+            "message": "ffmpeg adapter3 error = 234",
+            "frequency": "Instant",
+            "error": "queryA ETIMEOUT smtp.gmail.com"
+          },
+          {
+            "sentAt": "2026-02-25T03:00:35.920Z",
+            "status": "failed",
+            "severity": "Low",
+            "host": "Digi62",
+            "message": "ffmpeg adapter3 error = 234",
+            "frequency": "Instant",
+            "error": "queryA ETIMEOUT smtp.gmail.com"
+          },
+          {
+            "sentAt": "2026-02-25T02:59:21.341Z",
+            "status": "failed",
+            "severity": "Low",
+            "host": "Digi62",
+            "message": "ffmpeg adapter3 error = 234",
+            "frequency": "Instant",
+            "error": "queryA ETIMEOUT smtp.gmail.com"
+          },
+          {
+            "sentAt": "2026-02-25T02:58:32.897Z",
+            "status": "failed",
+            "severity": "Low",
+            "host": "Digi62",
+            "message": "ffmpeg adapter3 error = 234",
+            "frequency": "Instant",
+            "error": "queryA ETIMEOUT smtp.gmail.com"
+          },
+          {
+            "sentAt": "2026-02-25T02:57:30.955Z",
+            "status": "failed",
+            "severity": "Low",
+            "host": "Digi62",
+            "message": "ffmpeg adapter3 error = 234",
+            "frequency": "Instant",
+            "error": "queryA ETIMEOUT smtp.gmail.com"
+          },
+          {
+            "sentAt": "2026-02-25T02:55:37.856Z",
+            "status": "failed",
+            "severity": "Low",
+            "host": "Digi62",
+            "message": "ffmpeg adapter3 error = 234",
+            "frequency": "Instant",
+            "error": "queryA ETIMEOUT smtp.gmail.com"
+          },
+          {
+            "sentAt": "2026-02-25T02:54:20.297Z",
+            "status": "failed",
+            "severity": "Low",
+            "host": "Digi62",
+            "message": "ffmpeg adapter3 error = 234",
+            "frequency": "Instant",
+            "error": "queryA ETIMEOUT smtp.gmail.com"
+          },
+          {
+            "sentAt": "2026-02-25T02:53:23.752Z",
+            "status": "failed",
+            "severity": "Low",
+            "host": "Digi62",
+            "message": "ffmpeg adapter3 error = 234",
+            "frequency": "Instant",
+            "error": "queryA ETIMEOUT smtp.gmail.com"
+          }
+        ]
       },
       "updatedAt": "2026-02-12T05:21:09.192Z"
     }

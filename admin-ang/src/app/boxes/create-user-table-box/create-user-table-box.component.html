@@ -1,0 +1,58 @@
+<div class="box" [ngStyle]="{
+  'width': width,
+  'height': height,
+  'background-color': backgroundColor,
+  'border-radius': borderRadius
+}">
+  <div class="header-row">
+    <h3 class="title">Create User</h3>
+  </div>
+
+  <div *ngIf="message" class="message" [ngClass]="{
+    'success-message': messageType === 'success',
+    'error-message': messageType === 'error'
+  }">
+    {{ message }}
+    <button type="button" class="dismiss-btn" (click)="clearMessage()">x</button>
+  </div>
+
+  <div class="form-shell">
+    <form (ngSubmit)="onSubmit()" class="vertical-form">
+      <div class="row two-col">
+        <div class="field">
+          <label for="firstName">First Name</label>
+          <input id="firstName" type="text" name="firstName" [(ngModel)]="firstName" required>
+        </div>
+        <div class="field">
+          <label for="lastName">Last Name</label>
+          <input id="lastName" type="text" name="lastName" [(ngModel)]="lastName" required>
+        </div>
+      </div>
+
+      <div class="row two-col">
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" name="email" [(ngModel)]="email" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" name="password" [(ngModel)]="password" minlength="8" required>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="role">Role</label>
+          <select id="role" name="role" [(ngModel)]="role" required>
+            <option [ngValue]="null" disabled>Select role</option>
+            <option *ngFor="let r of roles" [ngValue]="r.id">{{ r.name }}</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" class="create-btn" [disabled]="isSubmitting || role === null || roles.length === 0">
+        {{ isSubmitting ? 'Saving...' : 'Create' }}
+      </button>
+    </form>
+  </div>
+</div>

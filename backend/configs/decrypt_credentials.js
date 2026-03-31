@@ -28,7 +28,6 @@ function getConnectionInfo() {
     db_info["user"] = decryptCredentials(encrypted_json["user"]);
     db_info["password"] = decryptCredentials(encrypted_json["password"]);
     db_info["database"] = decryptCredentials(encrypted_json["database"]);
-    console.log(db_info);
     return db_info;
 };
 

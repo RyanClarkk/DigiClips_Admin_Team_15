@@ -1,0 +1,120 @@
+.box {
+  padding: 10px;
+  margin-bottom: 20px;
+  color: #eef1f7;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.header-row {
+  margin-bottom: 4px;
+}
+
+.title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 400;
+  color: #f9fbff;
+}
+
+.form-shell {
+  width: 100%;
+}
+
+.vertical-form {
+  display: grid;
+  gap: 6px;
+}
+
+.row {
+  width: 100%;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  font-size: 15px;
+  font-weight: 400;
+  color: #e6e9f5;
+  margin-bottom: 1px;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  border: 1px solid #7f85a2;
+  border-radius: 4px;
+  background: #61667e;
+  color: #ffffff;
+  padding: 5px 8px;
+  box-sizing: border-box;
+  font-size: 15px;
+}
+
+.create-btn {
+  width: 130px;
+  border: 1px solid #85a0e8;
+  border-radius: 6px;
+  background: #4e6fc2;
+  color: #ffffff;
+  font-weight: 400;
+  padding: 5px 8px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 0;
+}
+
+@media (max-width: 700px) {
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .create-btn {
+    width: 100%;
+  }
+}
+
+.create-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.message {
+  margin-bottom: 6px;
+  border-radius: 6px;
+  padding: 6px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.success-message {
+  background: #2e7d4f;
+  color: #f4fff8;
+}
+
+.error-message {
+  background: #a43b3b;
+  color: #fff4f4;
+}
+
+.dismiss-btn {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 2px 8px;
+}

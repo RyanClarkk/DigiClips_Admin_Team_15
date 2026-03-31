@@ -121,7 +121,10 @@ export class AuthService {
   // Admin-related API calls
   // ================================
   addAdmin(admin: { firstName: string; lastName: string; email: string; password: string; role: number }): Observable<any> {
-    return this.http.post(`${this.url}/api/admins/add`, admin);
+    return this.http.post(`${this.url}/api/admins/add`, {
+      ...admin,
+      actorEmail: this.getEmail()
+    });
   }
 
   getAdmins() {
@@ -129,18 +132,26 @@ export class AuthService {
   }
 
   updateAdminRoles(admins: { email: string; role: number }[]) {
-    return this.http.put(`${this.url}/api/admins/updateRoles`, { admins });
+    return this.http.put(`${this.url}/api/admins/updateRoles`, {
+      admins,
+      actorEmail: this.getEmail()
+    });
   }
 
   deleteAdmins(adminEmails: string[]) {
-    return this.http.delete(`${this.url}/api/admins/delete`, { body: { adminEmails } });
+    return this.http.delete(`${this.url}/api/admins/delete`, {
+      body: {
+        adminEmails,
+        actorEmail: this.getEmail()
+      }
+    });
   }
 
   // ================================
   // Role-related API calls
   // ================================
   addRole(): Observable<any> {
-    return this.http.post(`${this.url}/api/roles/add`, {});
+    return this.http.post(`${this.url}/api/roles/add`, { actorEmail: this.getEmail() });
   }
 
   getRoles() {
@@ -148,15 +159,26 @@ export class AuthService {
   }
 
   updateRoleNames(roles: { id: number; name: string }[]) {
-    return this.http.put(`${this.url}/api/roles/updateNames`, { roles });
+    return this.http.put(`${this.url}/api/roles/updateNames`, {
+      roles,
+      actorEmail: this.getEmail()
+    });
   }
 
   updateRolePermissions(roles: { id: number; permissions: string }[]) {
-    return this.http.put(`${this.url}/api/roles/updatePermissions`, { roles });
+    return this.http.put(`${this.url}/api/roles/updatePermissions`, {
+      roles,
+      actorEmail: this.getEmail()
+    });
   }
 
   deleteRoles(roleIDs: number[]) {
-    return this.http.delete(`${this.url}/api/roles/delete`, { body: { roleIDs } });
+    return this.http.delete(`${this.url}/api/roles/delete`, {
+      body: {
+        roleIDs,
+        actorEmail: this.getEmail()
+      }
+    });
   }
 
   // ================================
@@ -174,14 +196,24 @@ export class AuthService {
   verifyNewUsers(accountsToVerify: any[], toDeleteAccounts: any[]) {
     return this.http.post(`${this.url}/updateNewUsersVerified`, {
       accounts: accountsToVerify,
-      toDelete: toDeleteAccounts
+      toDelete: toDeleteAccounts,
+      actorEmail: this.getEmail()
     });
   }
 
   verifyExistingUsers(accountsToVerify: any[], toDeleteAccounts: any[]) {
     return this.http.post(`${this.url}/updateVerify`, {
       accounts: accountsToVerify,
-      toDelete: toDeleteAccounts
+      toDelete: toDeleteAccounts,
+      actorEmail: this.getEmail()
+    });
+  }
+
+  updateBlockedUsers(toUnblock: any[], toDelete: any[]) {
+    return this.http.post(`${this.url}/updateBlockedUsers`, {
+      toUnblock,
+      toDelete,
+      actorEmail: this.getEmail()
     });
   }
 

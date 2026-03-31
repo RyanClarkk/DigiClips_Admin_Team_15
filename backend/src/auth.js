@@ -8,6 +8,7 @@ var crypto = require('crypto');
 const db = require('./dbconnect.js');
 const multer = require("multer");
 const { v4: uuidv4 } = require('uuid'); 
+const { logAdminAction, queryAuditLogs } = require('../utils/auditLogger');
 const FILE_PATH = './uploads/';
 
 // TODO: this ideally should persist even if the backend shuts down, users are currently required to login again after backend resets
@@ -70,6 +71,7 @@ function updateSession(email, sessionData) {
 
 function createRouter() {
 	const router = express.Router();
+	const getActor = (req) => req.body?.actorEmail || req.query?.actorEmail || req.body?.email || req.query?.email || 'unknown';
 
 	router.get('/test', function (req, res, next) {
 		console.log(req.body)
@@ -92,6 +94,14 @@ function createRouter() {
 		admin.Admin.authenticate(req.body.email, req.body.password).then(
 			(result) => {
 				console.log("Authentication succeeded");
+				logAdminAction({
+					actor: req.body.email || 'unknown',
+					action: 'admin_login',
+					targetType: 'session',
+					target: req.body.email || '',
+					status: 'success',
+					details: 'Admin login succeeded'
+				});
 
 				let token = genRandomString(16)
 
@@ -110,6 +120,14 @@ function createRouter() {
 			(error) => {
 				console.error(error);
 				console.error("Authentication failed:", error.message);
+				logAdminAction({
+					actor: req.body.email || 'unknown',
+					action: 'admin_login',
+					targetType: 'session',
+					target: req.body.email || '',
+					status: 'failed',
+					details: error.message || 'Admin login failed'
+				});
 				res.status(error.status || 500).send(error);
 				return;
 			}
@@ -216,7 +234,8 @@ function createRouter() {
 		toDelete.forEach(function (item) {
 			var p = new Promise((resolve, reject) => {
 				var connection = db.getPool();
-				var query = "DELETE FROM dc.users WHERE email = ?";
+				// Reject from verification table -> move user to blocked state, do not delete row.
+				var query = "UPDATE dc.users SET blocked = 1, isVerified = 0, previouslyVerified = 1 WHERE email = ?";
 				connection.query(query, item.email, function (err, results) {
 					if (err) {
 						console.log("error here 2");
@@ -238,10 +257,26 @@ function createRouter() {
 				console.log("here 5");
 				console.log(results);
 				console.log("here 55");
+				logAdminAction({
+					actor: getActor(req),
+					action: 'user_verify_batch',
+					targetType: 'user',
+					target: `verified:${data.length} deleted:${toDelete.length}`,
+					status: 'success',
+					details: 'updateNewUsersVerified completed'
+				});
 				res.status(200).send(results)
 			})
 			.catch((error) => {
 				console.log(error);
+				logAdminAction({
+					actor: getActor(req),
+					action: 'user_verify_batch',
+					targetType: 'user',
+					target: `verified:${data.length}`,
+					status: 'failed',
+					details: error.message || String(error)
+				});
 				res.status(500).send(error);
 			});
 	});
@@ -294,10 +329,26 @@ function createRouter() {
 		var allPromises = Promise.all(promises)
 		allPromises
 			.then((results) => {
+				logAdminAction({
+					actor: getActor(req),
+					action: 'user_verify_existing_batch',
+					targetType: 'user',
+					target: `verified:${data.length} deleted:${toDelete.length}`,
+					status: 'success',
+					details: 'updateVerify completed'
+				});
 				res.status(200).send(results)
 			})
 			.catch((error) => {
 				console.log(error);
+				logAdminAction({
+					actor: getActor(req),
+					action: 'user_verify_existing_batch',
+					targetType: 'user',
+					target: `verified:${data.length}`,
+					status: 'failed',
+					details: error.message || String(error)
+				});
 				res.status(500).send(error);
 			});
 	});
@@ -308,13 +359,37 @@ function createRouter() {
 		console.log('Adding new admin:', { firstName, lastName, email });
 	
 		if (!firstName || !lastName || !email || !password) {
+			logAdminAction({
+				actor: getActor(req),
+				action: 'admin_create',
+				targetType: 'admin',
+				target: email || '',
+				status: 'failed',
+				details: 'Missing required fields'
+			});
 			return res.status(400).json({ message: "Missing required fields" });
 		}
 	
 		admin.Admin.create(email, password, firstName, lastName, role).then((result) => {
+			logAdminAction({
+				actor: getActor(req),
+				action: 'admin_create',
+				targetType: 'admin',
+				target: email,
+				status: 'success',
+				details: `Role ${role || 1}`
+			});
 			res.status(200).send(result);
 		}).catch((error) => {
 			console.error("Error adding admin:", error.message);
+			logAdminAction({
+				actor: getActor(req),
+				action: 'admin_create',
+				targetType: 'admin',
+				target: email || '',
+				status: 'failed',
+				details: error.message || 'Unknown create error'
+			});
 			res.status(error.status).send(error);
 		});
 	});
@@ -366,9 +441,25 @@ function createRouter() {
 		});
 
 		Promise.all(promises).then((result) => {
+			logAdminAction({
+				actor: getActor(req),
+				action: 'admin_update_roles',
+				targetType: 'admin',
+				target: updates.map((u) => u.email).join(', '),
+				status: 'success',
+				details: `Updated ${updates.length} admin role(s)`
+			});
 			res.status(200).send(result);
 		}).catch((error) => {
 			console.error("Error updating admin role:", error.message);
+			logAdminAction({
+				actor: getActor(req),
+				action: 'admin_update_roles',
+				targetType: 'admin',
+				target: Array.isArray(updates) ? updates.map((u) => u.email).join(', ') : '',
+				status: 'failed',
+				details: error.message || 'Unknown role update error'
+			});
 			res.status(error.status).send(error);
 		});
 	});
@@ -388,19 +479,71 @@ function createRouter() {
 		connection.query(query, [adminEmails], function (err, result) {
 			if (err) {
 				console.error("Error deleting admins:", err);
+				logAdminAction({
+					actor: getActor(req),
+					action: 'admin_delete',
+					targetType: 'admin',
+					target: Array.isArray(adminEmails) ? adminEmails.join(', ') : '',
+					status: 'failed',
+					details: err.message || 'Delete failed'
+				});
 				return res.status(500).json({ message: "Error deleting admins" });
 			}
 	
 			console.log("Deleted admins:", result.affectedRows);
+			logAdminAction({
+				actor: getActor(req),
+				action: 'admin_delete',
+				targetType: 'admin',
+				target: Array.isArray(adminEmails) ? adminEmails.join(', ') : '',
+				status: 'success',
+				details: `Deleted ${result.affectedRows} admin(s)`
+			});
 			res.status(200).json({ message: "Admins deleted successfully", deletedCount: result.affectedRows });
 		});
+	});
+
+	router.get('/api/admin/audit-logs', (req, res) => {
+		const email = req.query.email;
+		const token = req.query.token;
+		if (!checkSession(email, token)) {
+			return res.status(403).json({ message: "Invalid or expired token." });
+		}
+
+		const logs = queryAuditLogs({
+			actor: req.query.actor || '',
+			action: req.query.action || '',
+			status: req.query.status || '',
+			quickFilter: req.query.quickFilter || 'all',
+			search: req.query.search || '',
+			from: req.query.from || '',
+			to: req.query.to || ''
+		});
+
+		return res.status(200).json({ logs });
 	});
 	
 	router.post('/api/roles/add', (req, res) => {
 		admin.Role.create("New Role", "").then(() => {
+			logAdminAction({
+				actor: getActor(req),
+				action: 'role_add',
+				targetType: 'role',
+				target: 'New Role',
+				status: 'success',
+				details: 'Role added successfully'
+			});
 			res.status(200).json({ message: "Role added successfully" });
 		}).catch((err) => {
 			console.error("Error adding role:", err);
+			logAdminAction({
+				actor: getActor(req),
+				action: 'role_add',
+				targetType: 'role',
+				target: 'New Role',
+				status: 'failed',
+				details: err.message || 'Role add failed'
+			});
 			res.status(500).json({ message: "Error adding role" });
 		});
 	});
@@ -427,9 +570,25 @@ function createRouter() {
 		});
 
 		Promise.all(promises).then((result) => {
+			logAdminAction({
+				actor: getActor(req),
+				action: 'role_update_names',
+				targetType: 'role',
+				target: updates.map((r) => `${r.id}:${r.name}`).join(', '),
+				status: 'success',
+				details: `Updated ${updates.length} role name(s)`
+			});
 			res.status(200).send(result);
 		}).catch((error) => {
 			console.error("Error updating role name:", error.message);
+			logAdminAction({
+				actor: getActor(req),
+				action: 'role_update_names',
+				targetType: 'role',
+				target: Array.isArray(updates) ? updates.map((r) => String(r.id)).join(', ') : '',
+				status: 'failed',
+				details: error.message || 'Role name update failed'
+			});
 			res.status(error.status).send(error);
 		});
 	});
@@ -447,9 +606,25 @@ function createRouter() {
 		});
 
 		Promise.all(promises).then((result) => {
+			logAdminAction({
+				actor: getActor(req),
+				action: 'role_update_permissions',
+				targetType: 'role',
+				target: updates.map((r) => String(r.id)).join(', '),
+				status: 'success',
+				details: `Updated ${updates.length} role permission set(s)`
+			});
 			res.status(200).send(result);
 		}).catch((error) => {
 			console.error("Error updating role permissions:", error.message);
+			logAdminAction({
+				actor: getActor(req),
+				action: 'role_update_permissions',
+				targetType: 'role',
+				target: Array.isArray(updates) ? updates.map((r) => String(r.id)).join(', ') : '',
+				status: 'failed',
+				details: error.message || 'Role permissions update failed'
+			});
 			res.status(error.status).send(error);
 		});
 	});
@@ -469,10 +644,26 @@ function createRouter() {
 		connection.query(query, [roleIDs], function (err, result) {
 			if (err) {
 				console.error("Error deleting roles:", err);
+				logAdminAction({
+					actor: getActor(req),
+					action: 'role_delete',
+					targetType: 'role',
+					target: Array.isArray(roleIDs) ? roleIDs.join(', ') : '',
+					status: 'failed',
+					details: err.message || 'Role delete failed'
+				});
 				return res.status(500).json({ message: "Error deleting roles" });
 			}
 	
 			console.log("Deleted roles:", result.affectedRows);
+			logAdminAction({
+				actor: getActor(req),
+				action: 'role_delete',
+				targetType: 'role',
+				target: Array.isArray(roleIDs) ? roleIDs.join(', ') : '',
+				status: 'success',
+				details: `Deleted ${result.affectedRows} role(s)`
+			});
 			res.status(200).json({ message: "Roles deleted successfully", deletedCount: result.affectedRows });
 		});
 	});
@@ -480,7 +671,7 @@ function createRouter() {
 	router.get("/filtered", function (req, res) {
 		var connection = db.getPool();
 		var ret = {};
-		var query = "SELECT email, firstName, lastName, isVerified FROM dc.users WHERE previouslyVerified = 0";
+		var query = "SELECT email, firstName, lastName, isVerified, blocked AS isBlocked FROM dc.users WHERE previouslyVerified = 0 AND (blocked = 0 OR blocked IS NULL)";
 		connection.query(query, function (err, rows, fields) {
 			if (err) {
 				console.log(err);
@@ -488,18 +679,80 @@ function createRouter() {
 			}
 			else {
 				ret['unverifiedUsers'] = rows;
-				var query2 = "SELECT email, firstName, lastName, isVerified FROM dc.users WHERE previouslyVerified = 1";
+				var query2 = "SELECT email, firstName, lastName, isVerified, blocked AS isBlocked FROM dc.users WHERE previouslyVerified = 1 AND (blocked = 0 OR blocked IS NULL)";
 				connection.query(query2, function (err, rows2, fields) {
 					if (err) {
 						res.status(500).send("Failed to get verified users");
 					}
 					else {
 						ret["verifiedUsers"] = rows2;
-						res.status(200).send(ret);
+						var query3 = "SELECT email, firstName, lastName, isVerified, blocked AS isBlocked FROM dc.users WHERE blocked = 1";
+						connection.query(query3, function (err, rows3, fields) {
+							if (err) {
+								res.status(500).send("Failed to get blocked users");
+							} else {
+								ret["blockedUsers"] = rows3;
+								res.status(200).send(ret);
+							}
+						});
 					}
 				});
 			}
 		});
+	});
+
+	router.post("/updateBlockedUsers", function (req, res) {
+		var toUnblock = req.body.toUnblock || [];
+		var toDelete = req.body.toDelete || [];
+		var promises = [];
+
+		toUnblock.forEach(function (item) {
+			var p = new Promise((resolve, reject) => {
+				var connection = db.getPool();
+				var query = "UPDATE dc.users SET blocked = 0 WHERE email = ?";
+				connection.query(query, item.email, function (err, result) {
+					if (err) reject(item.email);
+					else resolve(item.email);
+				});
+			});
+			promises.push(p);
+		});
+
+		toDelete.forEach(function (item) {
+			var p = new Promise((resolve, reject) => {
+				var connection = db.getPool();
+				var query = "DELETE FROM dc.users WHERE email = ?";
+				connection.query(query, item.email, function (err, result) {
+					if (err) reject(item.email);
+					else resolve(item.email);
+				});
+			});
+			promises.push(p);
+		});
+
+		Promise.all(promises)
+			.then((results) => {
+				logAdminAction({
+					actor: getActor(req),
+					action: 'user_block_batch',
+					targetType: 'user',
+					target: `unblocked:${toUnblock.length} deleted:${toDelete.length}`,
+					status: 'success',
+					details: 'updateBlockedUsers completed'
+				});
+				res.status(200).send(results);
+			})
+			.catch((error) => {
+				logAdminAction({
+					actor: getActor(req),
+					action: 'user_block_batch',
+					targetType: 'user',
+					target: `unblocked:${toUnblock.length}`,
+					status: 'failed',
+					details: error.message || String(error)
+				});
+				res.status(500).send(error);
+			});
 	});
 
 	// Reset guest searches endpoint - truncates the guest_searches table in the SE database
@@ -928,11 +1181,28 @@ function createRouter() {
 						function (err, result) {
 							if (err) {
 								console.error('Error creating user:', err);
+								logAdminAction({
+									actor: getActor(req),
+									action: 'customer_create',
+									targetType: 'user',
+									target: email || '',
+									status: 'failed',
+									details: err.message || 'Create user failed'
+								});
 								return res.status(500).json({
 									status: 'error',
 									message: 'Failed to create user'
 								});
 							}
+
+							logAdminAction({
+								actor: getActor(req),
+								action: 'customer_create',
+								targetType: 'user',
+								target: email,
+								status: 'success',
+								details: 'Customer account created'
+							});
 	
 							return res.status(200).json({
 								status: 'success',

@@ -6,7 +6,41 @@
   }">
   
   
-  <h3 class="title">User Verification Table</h3>
+  <h3 class="title">
+    User Verification Table
+    <span class="count-text">Total: {{ filteredAccountResults.length }} / {{ accountResults.length }}</span>
+  </h3>
+
+  <div class="pending-badge" [class.has-pending]="pendingVerificationCount > 0" [class.no-pending]="pendingVerificationCount === 0">
+    <span class="pending-label">Pending Verification:</span>
+    <span class="pending-value">{{ pendingVerificationCount }}</span>
+  </div>
+
+  <div class="search-container">
+    <input
+      type="text"
+      class="search-input"
+      placeholder="Search email, first name, or last name"
+      [value]="searchTerm"
+      (input)="onSearchInput($event)"
+    />
+    <button
+      type="button"
+      class="clear-search-btn"
+      (click)="clearSearch()"
+      [disabled]="!searchTerm"
+    >
+      Clear
+    </button>
+    <button
+      type="button"
+      class="submit-button top-submit-button"
+      (click)="verify()"
+      [disabled]="!hasPendingChanges"
+    >
+      Submit User Changes
+    </button>
+  </div>
 
  <!--- <div class="sort-container">
 	<label for="sortOptions">Sort By:</label>
@@ -21,33 +55,49 @@
 	<table id="accountTable" class="status-table">
 		<thead class="status-table-header">
 			<tr>
-				<th style="width: 15%;">Verify</th>
-         		<th style="width: 15%;">Delete</th>
+				<th style="width: 15%;" class="header-verify">Approve</th>
+         		<th style="width: 15%;" class="header-delete">Reject</th>
           		<th style="width: 20%;">Email</th>
           		<th style="width: 25%;">First Name</th>
           		<th style="width: 25%;">Last Name</th>
 			</tr>
 		</thead>
 		<tbody>
-			<ng-container *ngFor="let account of accountResults; let i = index">
-				<tr (click)="rowClick(account)" style="border-top: 1px solid #DEDFFE;">
+			<ng-container *ngFor="let account of filteredAccountResults; let i = index">
+				<tr
+          style="border-top: 1px solid #DEDFFE;"
+          [class.row-verify]="account.accept && !account.delete"
+          [class.row-delete]="account.delete"
+        >
 					<td>
-						<input type="checkbox" [checked]="account.accept" (click)="checkboxClick($event, account)" />
+						<button
+              type="button"
+              class="action-btn approve-btn"
+              [class.active]="account.accept && !account.delete"
+              (click)="approveAccount(account, $event)"
+            >
+              Approve
+            </button>
 					</td>
 					<td>
-						<input type="checkbox" [checked]="account.delete" (click)="checkboxClickDelete($event, account)" />
+						<button
+              type="button"
+              class="action-btn reject-btn"
+              [class.active]="account.delete"
+              (click)="rejectAccount(account, $event)"
+            >
+              Reject
+            </button>
 					</td>
 					<td>{{ account.email }}</td>
 					<td>{{ account.firstName }}</td>
 					<td>{{ account.lastName }}</td>
 				</tr>
 			</ng-container>
+      <tr *ngIf="filteredAccountResults.length === 0">
+        <td colspan="5">No users match your search.</td>
+      </tr>
 		</tbody>
 	</table>
 </div>
-</div>
-<div class="button-container">
-	<button (click)="verify()" class="btn btn-outline-primary submit-button">
-		Submit User Changes
-	</button>
 </div>

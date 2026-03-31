@@ -5,7 +5,7 @@
   grid-template-columns: repeat(3, minmax(min-content, min-content)); /* Automatically adjusts the number of columns */
   gap: 20px; /* Spacing between the boxes */
   padding: 20px;
-  overflow: hidden;
+  overflow-x: auto;
 }
 
 .box {
@@ -119,6 +119,16 @@ mat-toolbar button {
   background: transparent;
   color: #d0d3db;
   border-color: #70748a;
+}
+
+.permission-warning {
+  margin: 16px 20px;
+  background: #4f2f39;
+  border: 1px solid #8a4f5f;
+  color: #f5d8df;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-weight: 600;
 }
 
 @media (max-width: 1100px) {

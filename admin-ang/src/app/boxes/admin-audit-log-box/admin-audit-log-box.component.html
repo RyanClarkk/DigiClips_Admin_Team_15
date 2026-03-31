@@ -1,0 +1,121 @@
+<div class="box" [ngStyle]="{
+  'width': width,
+  'height': height,
+  'background-color': backgroundColor,
+  'border-radius': borderRadius
+}">
+  <div class="header">
+    <h3>Admin Audit Log</h3>
+    <div class="header-actions">
+      <button type="button" class="secondary" (click)="exportCsv()" [disabled]="logs.length === 0">Export CSV</button>
+      <button type="button" (click)="refresh()">Refresh</button>
+    </div>
+  </div>
+
+  <div class="filters">
+    <input type="text" [(ngModel)]="search" placeholder="Search actor/target/details">
+    <input type="date" [(ngModel)]="from">
+    <input type="date" [(ngModel)]="to">
+    <button type="button" (click)="refresh()">Apply</button>
+    <button type="button" class="secondary" (click)="clearFilters()">Clear</button>
+  </div>
+
+  <div class="quick-filters">
+    <button type="button" [class.active]="quickFilter === 'all'" (click)="setQuickFilter('all')">All</button>
+    <button type="button" [class.active]="quickFilter === 'logins'" (click)="setQuickFilter('logins')">Logins</button>
+    <button type="button" [class.active]="quickFilter === 'admin_changes'" (click)="setQuickFilter('admin_changes')">Admin Changes</button>
+    <button type="button" [class.active]="quickFilter === 'role_changes'" (click)="setQuickFilter('role_changes')">Role Changes</button>
+    <button type="button" [class.active]="quickFilter === 'user_verification'" (click)="setQuickFilter('user_verification')">User Verification</button>
+    <button type="button" [class.active]="quickFilter === 'failures'" (click)="setQuickFilter('failures')">Failures</button>
+    <label class="mine-toggle">
+      <input type="checkbox" [(ngModel)]="onlyMine" (change)="refresh()">
+      Only My Actions
+    </label>
+  </div>
+
+  <div class="summary-row">
+    <div class="summary-card total">
+      <span class="label">Total</span>
+      <span class="value">{{ totalCount }}</span>
+    </div>
+    <div class="summary-card success">
+      <span class="label">Success</span>
+      <span class="value">{{ successCount }}</span>
+    </div>
+    <div class="summary-card failed">
+      <span class="label">Failed</span>
+      <span class="value">{{ failedCount }}</span>
+    </div>
+    <div class="summary-card mine">
+      <span class="label">My Actions</span>
+      <span class="value">{{ myActionsCount }}</span>
+    </div>
+  </div>
+
+  <div class="error" *ngIf="errorMessage">{{ errorMessage }}</div>
+  <div class="loading" *ngIf="loading">Loading...</div>
+
+  <div class="table-wrap" *ngIf="!loading">
+    <table>
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Actor</th>
+          <th>Action</th>
+          <th>Target</th>
+          <th>Status</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let log of pagedLogs" class="clickable-row" (click)="openDetails(log)">
+          <td>{{ log.timestamp | date:'short' }}</td>
+          <td>{{ log.actor }}</td>
+          <td>{{ actionLabel(log.action) }}</td>
+          <td>{{ log.targetType }}: {{ log.target }}</td>
+          <td>
+            <span [class.ok]="log.status === 'success'" [class.bad]="log.status !== 'success'">{{ log.status }}</span>
+          </td>
+          <td>{{ log.details }}</td>
+        </tr>
+        <tr *ngIf="filteredLogs.length === 0">
+          <td colspan="6" class="empty">No audit logs found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pager" *ngIf="filteredLogs.length > 0">
+    <div class="pager-left">
+      <label for="pageSize">Rows</label>
+      <select id="pageSize" [(ngModel)]="pageSize" (ngModelChange)="onPageSizeChange()">
+        <option *ngFor="let opt of pageSizeOptions" [ngValue]="opt">{{ opt }}</option>
+      </select>
+      <span>Page {{ currentPage }} / {{ totalPages }}</span>
+    </div>
+    <div class="pager-right">
+      <button type="button" class="secondary" (click)="goToPage(1)" [disabled]="currentPage === 1">First</button>
+      <button type="button" class="secondary" (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 1">Prev</button>
+      <button type="button" class="secondary" (click)="goToPage(currentPage + 1)" [disabled]="currentPage === totalPages">Next</button>
+      <button type="button" class="secondary" (click)="goToPage(totalPages)" [disabled]="currentPage === totalPages">Last</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" *ngIf="selectedLog" (click)="closeDetails()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <div class="modal-head">
+        <h4>Audit Log Details</h4>
+        <button type="button" class="secondary" (click)="closeDetails()">Close</button>
+      </div>
+      <div class="modal-body" *ngIf="selectedLog as log">
+        <div><strong>Time:</strong> {{ log.timestamp | date:'full' }}</div>
+        <div><strong>Actor:</strong> {{ log.actor }}</div>
+        <div><strong>Action:</strong> {{ actionLabel(log.action) }} ({{ log.action }})</div>
+        <div><strong>Target:</strong> {{ log.targetType }}: {{ log.target }}</div>
+        <div><strong>Status:</strong> {{ log.status }}</div>
+        <div><strong>Details:</strong> {{ log.details || '-' }}</div>
+        <div><strong>ID:</strong> {{ log.id }}</div>
+      </div>
+    </div>
+  </div>
+</div>

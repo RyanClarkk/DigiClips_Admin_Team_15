@@ -1,0 +1,494 @@
+{
+  "logs": [
+    {
+      "id": "1771981161351-6bee27",
+      "timestamp": "2026-02-25T00:59:21.351Z",
+      "actor": "raejae@asu.edu",
+      "action": "admin_login",
+      "targetType": "session",
+      "target": "raejae@asu.edu",
+      "status": "success",
+      "details": "Admin login succeeded"
+    },
+    {
+      "id": "1771981248242-3caa77",
+      "timestamp": "2026-02-25T01:00:48.242Z",
+      "actor": "asu123@gmail.com",
+      "action": "admin_login",
+      "targetType": "session",
+      "target": "asu123@gmail.com",
+      "status": "failed",
+      "details": "Incorrect email or password."
+    },
+    {
+      "id": "1771981254937-3726c6",
+      "timestamp": "2026-02-25T01:00:54.937Z",
+      "actor": "ourmon@gmail.com",
+      "action": "admin_login",
+      "targetType": "session",
+      "target": "ourmon@gmail.com",
+      "status": "failed",
+      "details": "Incorrect email or password."
+    },
+    {
+      "id": "1771981266165-b210db",
+      "timestamp": "2026-02-25T01:01:06.165Z",
+      "actor": "test@asu.edu",
+      "action": "admin_login",
+      "targetType": "session",
+      "target": "test@asu.edu",
+      "status": "failed",
+      "details": "Incorrect email or password."
+    },
+    {
+      "id": "1771981270628-408057",
+      "timestamp": "2026-02-25T01:01:10.628Z",
+      "actor": "test@asu.edu",
+      "action": "admin_login",
+      "targetType": "session",
+      "target": "test@asu.edu",
+      "status": "success",
+      "details": "Admin login succeeded"
+    },
+    {
+      "id": "1771981373938-dfb530",
+      "timestamp": "2026-02-25T01:02:53.938Z",
+      "actor": "test@asu.edu",
+      "action": "admin_update_roles",
+      "targetType": "admin",
+      "target": "asu123@asu.edu",
+      "status": "success",
+      "details": "Updated 1 admin role(s)"
+    },
+    {
+      "id": "1771981442269-95dc1c",
+      "timestamp": "2026-02-25T01:04:02.269Z",
+      "actor": "test@asu.edu",
+      "action": "admin_update_roles",
+      "targetType": "admin",
+      "target": "123@asu.edu",
+      "status": "success",
+      "details": "Updated 1 admin role(s)"
+    },
+    {
+      "id": "1771982198745-20acec",
+      "timestamp": "2026-02-25T01:16:38.745Z",
+      "actor": "raejae@asu.edu",
+      "action": "admin_login",
+      "targetType": "session",
+      "target": "raejae@asu.edu",
+      "status": "success",
+      "details": "Admin login succeeded"
+    },
+    {
+      "id": "1771982236470-31a8d0",
+      "timestamp": "2026-02-25T01:17:16.470Z",
+      "actor": "raeaje@asu.edu",
+      "action": "admin_login",
+      "targetType": "session",
+      "target": "raeaje@asu.edu",
+      "status": "failed",
+      "details": "Incorrect email or password."
+    },
+    {
+      "id": "1771982244501-b1f14c",
+      "timestamp": "2026-02-25T01:17:24.501Z",
+      "actor": "raejae@asu.edu",
+      "action": "admin_login",
+      "targetType": "session",
+      "target": "raejae@asu.edu",
+      "status": "success",
+      "details": "Admin login succeeded"
+    },
+    {
+      "id": "1771982279385-01c365",
+      "timestamp": "2026-02-25T01:17:59.385Z",
+      "actor": "raejae@asu.edu",
+      "action": "admin_update_roles",
+      "targetType": "admin",
+      "target": "123@asu.edu",
+      "status": "success",
+      "details": "Updated 1 admin role(s)"
+    },
+    {
+      "id": "1771982422859-e2cbfa",
+      "timestamp": "2026-02-25T01:20:22.859Z",
+      "actor": "raejae@asu.edu",
+      "action": "role_add",
+      "targetType": "role",
+      "target": "New Role",
+      "status": "success",
+      "details": "Role added successfully"
+    },
+    {
+      "id": "1771982479808-286aa5",
+      "timestamp": "2026-02-25T01:21:19.808Z",
+      "actor": "raejae@asu.edu",
+      "action": "role_delete",
+      "targetType": "role",
+      "target": "26",
+      "status": "success",
+      "details": "Deleted 1 role(s)"
+    },
+    {
+      "id": "1771984363128-5ae40e",
+      "timestamp": "2026-02-25T01:52:43.128Z",
+      "actor": "raejae@asu.edu",
+      "action": "admin_login",
+      "targetType": "session",
+      "target": "raejae@asu.edu",
+      "status": "success",
+      "details": "Admin login succeeded"
+    },
+    {
+      "id": "1772132197638-8d34bf",
+      "timestamp": "2026-02-26T18:56:37.638Z",
+      "actor": "raejae@asu.edu",
+      "action": "admin_login",
+      "targetType": "session",
+      "target": "raejae@asu.edu",
+      "status": "success",
+      "details": "Admin login succeeded"
+    },
+    {
+      "id": "1772133092151-c0eee8",
+      "timestamp": "2026-02-26T19:11:32.151Z",
+      "actor": "raejae@asu.edu",
+      "action": "admin_update_roles",
+      "targetType": "admin",
+      "target": "asu123@asu.edu",
+      "status": "success",
+      "details": "Updated 1 admin role(s)"
+    },
+    {
+      "id": "1772133277214-3e58ee",
+      "timestamp": "2026-02-26T19:14:37.214Z",
+      "actor": "raejae@asu.edu",
+      "action": "admin_create",
+      "targetType": "admin",
+      "target": "123bob@gmail.com",
+      "status": "success",
+      "details": "Role 2"
+    },
+    {
+      "id": "1772133327108-fb77e0",
+      "timestamp": "2026-02-26T19:15:27.108Z",
+      "actor": "123bob@gmail.com",
+      "action": "admin_login",
+      "targetType": "session",
+      "target": "123bob@gmail.com",
+      "status": "failed",
+      "details": "Incorrect email or password."
+    },
+    {
+      "id": "1772133340231-745bc7",
+      "timestamp": "2026-02-26T19:15:40.231Z",
+      "actor": "123bob@gmail.com",
+      "action": "admin_login",
+      "targetType": "session",
+      "target": "123bob@gmail.com",
+      "status": "failed",
+      "details": "Incorrect email or password."
+    },
+    {
+      "id": "1772133341531-ca6792",
+      "timestamp": "2026-02-26T19:15:41.531Z",
+      "actor": "123bob@gmail.com",
+      "action": "admin_login",
+      "targetType": "session",
+      "target": "123bob@gmail.com",
+      "status": "failed",
+      "details": "Incorrect email or password."
+    },
+    {
+      "id": "1772133341694-cf4d10",
+      "timestamp": "2026-02-26T19:15:41.694Z",
+      "actor": "123bob@gmail.com",
+      "action": "admin_login",
+      "targetType": "session",
+      "target": "123bob@gmail.com",
+      "status": "failed",
+      "details": "Incorrect email or password."
+    },
+    {
+      "id": "1772133350416-97c439",
+      "timestamp": "2026-02-26T19:15:50.416Z",
+      "actor": "raejae@asu.edu",
+      "action": "admin_login",
+      "targetType": "session",
+      "target": "raejae@asu.edu",
+      "status": "success",
+      "details": "Admin login succeeded"
+    },
+    {
+      "id": "1772133406247-36fc08",
+      "timestamp": "2026-02-26T19:16:46.247Z",
+      "actor": "raejae@asu.edu",
+      "action": "admin_delete",
+      "targetType": "admin",
+      "target": "123bob@gmail.com",
+      "status": "success",
+      "details": "Deleted 1 admin(s)"
+    },
+    {
+      "id": "1772133502630-c77fce",
+      "timestamp": "2026-02-26T19:18:22.630Z",
+      "actor": "raejae@asu.edu",
+      "action": "admin_create",
+      "targetType": "admin",
+      "target": "123asu@asu.edu",
+      "status": "success",
+      "details": "Role 23"
+    },
+    {
+      "id": "1772133574935-0e89dd",
+      "timestamp": "2026-02-26T19:19:34.935Z",
+      "actor": "raejae@asu.edu",
+      "action": "user_verify_batch",
+      "targetType": "user",
+      "target": "verified:1 deleted:0",
+      "status": "success",
+      "details": "updateNewUsersVerified completed"
+    },
+    {
+      "id": "1772134013201-d5e1c3",
+      "timestamp": "2026-02-26T19:26:53.201Z",
+      "actor": "bob12345@gmail.com",
+      "action": "admin_login",
+      "targetType": "session",
+      "target": "bob12345@gmail.com",
+      "status": "success",
+      "details": "Admin login succeeded"
+    },
+    {
+      "id": "1772135748790-f4102d",
+      "timestamp": "2026-02-26T19:55:48.790Z",
+      "actor": "bob12345@gmail.com",
+      "action": "user_verify_batch",
+      "targetType": "user",
+      "target": "verified:1 deleted:0",
+      "status": "success",
+      "details": "updateNewUsersVerified completed"
+    },
+    {
+      "id": "1772135980508-ce69bb",
+      "timestamp": "2026-02-26T19:59:40.508Z",
+      "actor": "raejae@asu.edu",
+      "action": "admin_login",
+      "targetType": "session",
+      "target": "raejae@asu.edu",
+      "status": "success",
+      "details": "Admin login succeeded"
+    },
+    {
+      "id": "1772136424658-508c1a",
+      "timestamp": "2026-02-26T20:07:04.658Z",
+      "actor": "raejae@asu.edu",
+      "action": "user_verify_existing_batch",
+      "targetType": "user",
+      "target": "verified:0 deleted:0",
+      "status": "success",
+      "details": "updateVerify completed"
+    },
+    {
+      "id": "1772136816314-b39364",
+      "timestamp": "2026-02-26T20:13:36.314Z",
+      "actor": "raejae@asu.edu",
+      "action": "admin_login",
+      "targetType": "session",
+      "target": "raejae@asu.edu",
+      "status": "success",
+      "details": "Admin login succeeded"
+    },
+    {
+      "id": "1772138614518-afaecb",
+      "timestamp": "2026-02-26T20:43:34.518Z",
+      "actor": "hbremers@gmail.com",
+      "action": "admin_login",
+      "targetType": "session",
+      "target": "hbremers@gmail.com",
+      "status": "failed",
+      "details": "Incorrect email or password."
+    },
+    {
+      "id": "1772138637234-c0a3a9",
+      "timestamp": "2026-02-26T20:43:57.234Z",
+      "actor": "hbremers@gmail.com",
+      "action": "admin_login",
+      "targetType": "session",
+      "target": "hbremers@gmail.com",
+      "status": "failed",
+      "details": "Incorrect email or password."
+    },
+    {
+      "id": "1772138668002-59fdf6",
+      "timestamp": "2026-02-26T20:44:28.002Z",
+      "actor": "raejae@asu.edu",
+      "action": "admin_login",
+      "targetType": "session",
+      "target": "raejae@asu.edu",
+      "status": "success",
+      "details": "Admin login succeeded"
+    },
+    {
+      "id": "1772141508943-ec1da9",
+      "timestamp": "2026-02-26T21:31:48.943Z",
+      "actor": "hbremers@gmail.com",
+      "action": "admin_login",
+      "targetType": "session",
+      "target": "hbremers@gmail.com",
+      "status": "failed",
+      "details": "Incorrect email or password."
+    },
+    {
+      "id": "1772141746557-a00257",
+      "timestamp": "2026-02-26T21:35:46.557Z",
+      "actor": "ourmon@gmail.com",
+      "action": "admin_login",
+      "targetType": "session",
+      "target": "ourmon@gmail.com",
+      "status": "failed",
+      "details": "Incorrect email or password."
+    },
+    {
+      "id": "1772141749029-fad299",
+      "timestamp": "2026-02-26T21:35:49.029Z",
+      "actor": "ourmon@gmail.com",
+      "action": "admin_login",
+      "targetType": "session",
+      "target": "ourmon@gmail.com",
+      "status": "failed",
+      "details": "Incorrect email or password."
+    },
+    {
+      "id": "1772143837115-9c5912",
+      "timestamp": "2026-02-26T22:10:37.115Z",
+      "actor": "ourmon@gmail.com",
+      "action": "admin_login",
+      "targetType": "session",
+      "target": "ourmon@gmail.com",
+      "status": "failed",
+      "details": "Incorrect email or password."
+    },
+    {
+      "id": "1772143857538-cbb5c4",
+      "timestamp": "2026-02-26T22:10:57.538Z",
+      "actor": "raejae@asu.edu",
+      "action": "admin_login",
+      "targetType": "session",
+      "target": "raejae@asu.edu",
+      "status": "success",
+      "details": "Admin login succeeded"
+    },
+    {
+      "id": "1772144085587-818fb1",
+      "timestamp": "2026-02-26T22:14:45.587Z",
+      "actor": "raejae@asu.edu",
+      "action": "user_verify_batch",
+      "targetType": "user",
+      "target": "verified:0 deleted:1",
+      "status": "success",
+      "details": "updateNewUsersVerified completed"
+    },
+    {
+      "id": "1772144163641-df5635",
+      "timestamp": "2026-02-26T22:16:03.641Z",
+      "actor": "raejae@asu.edu",
+      "action": "user_verify_batch",
+      "targetType": "user",
+      "target": "verified:1 deleted:0",
+      "status": "success",
+      "details": "updateNewUsersVerified completed"
+    },
+    {
+      "id": "1772147527415-855826",
+      "timestamp": "2026-02-26T23:12:07.415Z",
+      "actor": "raejae@asu.edu",
+      "action": "admin_login",
+      "targetType": "session",
+      "target": "raejae@asu.edu",
+      "status": "success",
+      "details": "Admin login succeeded"
+    },
+    {
+      "id": "1772147658964-cbcfcd",
+      "timestamp": "2026-02-26T23:14:18.964Z",
+      "actor": "raejae@asu.edu",
+      "action": "user_verify_batch",
+      "targetType": "user",
+      "target": "verified:0 deleted:1",
+      "status": "success",
+      "details": "updateNewUsersVerified completed"
+    },
+    {
+      "id": "1772147810298-c9a030",
+      "timestamp": "2026-02-26T23:16:50.298Z",
+      "actor": "raejae@asu.edu",
+      "action": "admin_login",
+      "targetType": "session",
+      "target": "raejae@asu.edu",
+      "status": "failed",
+      "details": "Failed to execute query"
+    },
+    {
+      "id": "1772147817501-2dc3db",
+      "timestamp": "2026-02-26T23:16:57.501Z",
+      "actor": "raejae@asu.edu",
+      "action": "admin_login",
+      "targetType": "session",
+      "target": "raejae@asu.edu",
+      "status": "failed",
+      "details": "Failed to execute query"
+    },
+    {
+      "id": "1772147835050-b34a88",
+      "timestamp": "2026-02-26T23:17:15.050Z",
+      "actor": "raejae@asu.edu",
+      "action": "admin_login",
+      "targetType": "session",
+      "target": "raejae@asu.edu",
+      "status": "failed",
+      "details": "Failed to execute query"
+    },
+    {
+      "id": "1772147885454-8c68f5",
+      "timestamp": "2026-02-26T23:18:05.454Z",
+      "actor": "raejae@asu.edu",
+      "action": "admin_login",
+      "targetType": "session",
+      "target": "raejae@asu.edu",
+      "status": "failed",
+      "details": "Failed to execute query"
+    },
+    {
+      "id": "1772148034699-2b0ed6",
+      "timestamp": "2026-02-26T23:20:34.699Z",
+      "actor": "reajae@asu.edu",
+      "action": "admin_login",
+      "targetType": "session",
+      "target": "reajae@asu.edu",
+      "status": "failed",
+      "details": "Incorrect email or password."
+    },
+    {
+      "id": "1772148043552-4a5c1c",
+      "timestamp": "2026-02-26T23:20:43.552Z",
+      "actor": "raejae@asu.edu",
+      "action": "admin_login",
+      "targetType": "session",
+      "target": "raejae@asu.edu",
+      "status": "success",
+      "details": "Admin login succeeded"
+    },
+    {
+      "id": "1772148484449-564f14",
+      "timestamp": "2026-02-26T23:28:04.449Z",
+      "actor": "raejae@asu.edu",
+      "action": "admin_login",
+      "targetType": "session",
+      "target": "raejae@asu.edu",
+      "status": "success",
+      "details": "Admin login succeeded"
+    }
+  ]
+}

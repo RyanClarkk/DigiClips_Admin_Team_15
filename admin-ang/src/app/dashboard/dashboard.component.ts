@@ -33,6 +33,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { FileUploadComponent } from "../boxes/file-upload-box/file-upload.component";
 import { AddCustomerBoxComponent } from "../boxes/add-customer-box/add-customer-box.component";
+import { CreateUserTableBoxComponent } from "../boxes/create-user-table-box/create-user-table-box.component";
 import { MatInputModule } from "@angular/material/input";
 import { ResetGuestSearchesBoxComponent } from '../boxes/reset-guest-searches-box/reset-guest-searches-box.component';
 import { DemoRequestsBoxComponent } from '../boxes/demo-requests-box/demo-requests-box.component';
@@ -42,6 +43,7 @@ import { MediaAnalyticsBoxComponent } from "../boxes/media-analytics-box/media-a
 import { SystemAnalyticsBoxComponent } from "../boxes/system-analytics-box/system-analytics-box.component";
 import { BackendHealthBoxComponent } from "../boxes/backend-health-box/backend-health-box.component";
 import { SystemMonitoringBoxComponent } from "../boxes/system-monitoring-box/system-monitoring-box.component";
+import { AdminAuditLogBoxComponent } from "../boxes/admin-audit-log-box/admin-audit-log-box.component";
 
 
 
@@ -70,6 +72,7 @@ import { SystemMonitoringBoxComponent } from "../boxes/system-monitoring-box/sys
     BlockAccountBoxComponent,
     FileUploadComponent,
     AddCustomerBoxComponent,
+    CreateUserTableBoxComponent,
     ResetGuestSearchesBoxComponent,
     DemoRequestsBoxComponent,
     MatMenuModule,
@@ -89,6 +92,7 @@ import { SystemMonitoringBoxComponent } from "../boxes/system-monitoring-box/sys
     MatOptionModule,
     BackendHealthBoxComponent,
     SystemMonitoringBoxComponent,
+    AdminAuditLogBoxComponent,
   ]
 })
 export class DashboardComponent implements OnInit {
@@ -96,6 +100,13 @@ export class DashboardComponent implements OnInit {
   darkMode: boolean = false;
   title = 'admin-ang';
   currentUser: User;
+  presetOptions = [
+    { id: 'customer-support', label: 'Customer Support', permission: 'customerSupport', description: 'Verify, block, and create users.' },
+    { id: 'backend-analyst', label: 'Backend Analyst', permission: 'backendAnalyst', description: 'Monitor systems and backend health.' },
+    { id: 'graphs', label: 'Graphs', permission: 'graphs', description: 'Review trends and error analytics.' },
+    { id: 'manage-administrators', label: 'Manage Admins', permission: 'manageAdministrators', description: 'Manage admin accounts and roles.' },
+    { id: 'show-all', label: 'Show All', permission: '', description: 'Display every panel you can access.' }
+  ];
 
   constructor(
     private router: Router,
@@ -109,6 +120,7 @@ export class DashboardComponent implements OnInit {
   ngOnInit(): void {
     //  Load all users when dashboard opens
     this.userState.loadAllUsers();
+    this.setDefaultPreset();
 
     // Restore dark mode setting
     const storedDarkMode = localStorage.getItem('darkMode');
@@ -149,5 +161,16 @@ export class DashboardComponent implements OnInit {
     this.dialog.open(HelpDialogComponent, {
       width: '800px',
     });
+  }
+
+  canUsePreset(presetId: string): boolean {
+    const preset = this.presetOptions.find((item) => item.id === presetId);
+    if (!preset || !preset.permission) return true;
+    return this.auth.hasPermission(preset.permission);
+  }
+
+  private setDefaultPreset(): void {
+    const firstAllowed = this.presetOptions.find((item) => this.canUsePreset(item.id));
+    this.selectedBoxCategory = firstAllowed ? firstAllowed.id : 'show-all';
   }
 }

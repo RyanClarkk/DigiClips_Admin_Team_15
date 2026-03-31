@@ -18,6 +18,7 @@ export class VerifyAccountBoxComponent extends BoxBaseComponent implements OnIni
   accountResults: UserAccount[] = [];
   existingAccountResults: UserAccount[] = [];
   currentUser: User;
+  searchTerm = '';
 
   // ✅ Inject UserStateService
   constructor(
@@ -31,6 +32,37 @@ export class VerifyAccountBoxComponent extends BoxBaseComponent implements OnIni
 
   ngOnInit(): void {
     this.getUsers();
+  }
+
+  get filteredAccountResults(): UserAccount[] {
+    const term = this.searchTerm.trim().toLowerCase();
+    if (!term) {
+      return this.accountResults;
+    }
+
+    return this.accountResults.filter((account) => {
+      const email = (account.email || '').toLowerCase();
+      const firstName = (account.firstName || '').toLowerCase();
+      const lastName = (account.lastName || '').toLowerCase();
+      return email.includes(term) || firstName.includes(term) || lastName.includes(term);
+    });
+  }
+
+  get hasPendingChanges(): boolean {
+    return this.accountResults.some((account) => !!account.accept || !!account.delete);
+  }
+
+  get pendingVerificationCount(): number {
+    return this.accountResults.length;
+  }
+
+  clearSearch(): void {
+    this.searchTerm = '';
+  }
+
+  onSearchInput(event: Event): void {
+    const target = event.target as HTMLInputElement | null;
+    this.searchTerm = target?.value || '';
   }
 
   getUsers(): void {
@@ -66,6 +98,24 @@ export class VerifyAccountBoxComponent extends BoxBaseComponent implements OnIni
       account.accept = false;
       account.delete = false;
     }
+  }
+
+  approveAccount(account: UserAccount, event?: Event): void {
+    if (event) {
+      event.stopPropagation();
+    }
+    const next = !account.accept;
+    account.accept = next;
+    account.delete = false;
+  }
+
+  rejectAccount(account: UserAccount, event?: Event): void {
+    if (event) {
+      event.stopPropagation();
+    }
+    const next = !account.delete;
+    account.delete = next;
+    account.accept = false;
   }
 
   checkboxClick($event, account): void {

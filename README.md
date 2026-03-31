@@ -26,18 +26,23 @@
     ng serve
     ```
 
-6. Create credentials and start the backend. Enter an email and password. It looks like all they're doing here is saving this to a local `.config.js` file that the site checks for authentication. It's nothing fancy. After running that, use those credentials which will get you in the site
+6. Choose one backend mode:
 
-    ```bash
-    cd backend
-    node createAuthConfig.js
-    ```
+    - Real database mode (recommended): create an admin user in `dc.Admins`, then run `index.js`.
+      ```bash
+      cd backend
+      node createDbUser.js
+      node src/index.js
+      ```
 
-7. Start the backend. Depending on what you want, either run the `indexDev.js` file which mocks some data, or the `index.js` file which attempts to use the real database. This starts an instance of the backend at http://localhost:8080
+    - Mock mode (local `.config.js` login): create mock credentials, then run `indexDev.js`.
+      ```bash
+      cd backend
+      node createAuthConfig.js
+      node src/indexDev.js
+      ```
 
-    ```bash
-    node src/index<Dev>.js
-    ```
+7. Backend runs at http://localhost:8080.
 
 8. Email Alerts note (demo vs real SMTP)
 

@@ -5,24 +5,98 @@
     text-align: center;
     padding-top: 5px;
     padding-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.count-text {
+    margin-left: 10px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #bfc4e8;
 }
 
 .box {
-    width: 100%; 
-    max-width: 800px; 
-    background-color: #4E5165; 
-    border-radius: 10px; 
-    padding: 20px; 
-    margin: 0 auto; 
-    overflow: hidden; 
+    width: 100%;
+    max-width: 800px;
+    background-color: #4E5165;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 0 auto;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
 }
 
+.blocked-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    margin: 0 0 10px;
+    border-radius: 999px;
+    border: 1px solid #f0a8b4;
+    background-color: #7a4f5b;
+    color: #ffe8ee !important;
+    width: fit-content;
+}
+
+.blocked-label {
+    font-size: 0.88rem;
+    opacity: 0.95;
+    color: #ffe8ee !important;
+}
+
+.blocked-value {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffe8ee !important;
+}
+
+.search-container {
+    margin: 0 0 12px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 10px;
+    align-items: center;
+}
+
+.search-input {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid #8187ac;
+    border-radius: 6px;
+    background-color: #696e8a;
+    color: #DBDFFE;
+    outline: none;
+}
+
+.search-input::placeholder {
+    color: #c4c8e6;
+}
+
+.clear-search-btn {
+    padding: 10px 14px;
+    border: 1px solid #8ea0ff;
+    border-radius: 6px;
+    background-color: #5b73c6;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.clear-search-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
 .table-container {
-    max-height: 400px; 
-    overflow-y: auto; 
-	padding-bottom: 20px;
+    max-height: 620px;
+    overflow-y: auto;
+    padding-bottom: 20px;
 }
 
 .status-table {
@@ -35,42 +109,98 @@
     text-align: center;
     background-color: #717383;
     color: #DBDFFE;
-    border: 1px solid #4E5165; 
+    border: 1px solid #4E5165;
 }
 
 .status-table th {
-    background-color: #4E5165; 
-    color: #DBDFFE; 
+    background-color: #4E5165;
+    color: #DBDFFE;
     font-weight: bold;
     position: sticky;
     top: 0;
     z-index: 1;
 }
 
-.button-container{
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	margin-top: 20px;
-	margin-bottom: 30px;
-	padding-bottom: 30px;
+.status-table th.header-unblock {
+    color: #9af0c0;
+}
+
+.status-table th.header-delete {
+    color: #ffb1bc;
+}
+
+.status-table tr.row-unblock td {
+    background-color: #5d7f74;
+}
+
+.status-table tr.row-delete td {
+    background-color: #7f5b63;
+}
+
+.action-btn {
+    min-width: 88px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    color: #f2f4ff;
+    cursor: pointer;
+}
+
+.unblock-btn {
+    background-color: #3f6a58;
+    border-color: #79d3aa;
+}
+
+.unblock-btn.active {
+    background-color: #2ec07f;
+    border-color: #9af0c0;
+    color: #10291d;
+}
+
+.delete-btn {
+    background-color: #6f4450;
+    border-color: #f2a6b5;
+}
+
+.delete-btn.active {
+    background-color: #d16478;
+    border-color: #ffb1bc;
+    color: #2c0f15;
 }
 
 .submit-button {
     padding: 10px 20px;
-    background-color: #4e5165;
+    background-color: #5b73c6;
     color: #ffffff;
-    border: none;
-    border-radius: 5px;
+    border: 1px solid #8ea0ff;
+    border-radius: 6px;
     cursor: pointer;
     text-align: center;
+    white-space: nowrap;
+    min-width: 172px;
 }
 
 .submit-button:hover {
-    background-color: #6b6e82;
+    background-color: #4f66b5;
 }
 
 .submit-button:disabled {
-    background-color: #9a9ca6;
+    background-color: #8f95aa;
     cursor: not-allowed;
+    border-color: #9da5c1;
+    color: #e3e6f5;
+}
+
+.top-submit-button {
+    margin-left: auto;
+}
+
+@media (max-width: 860px) {
+    .search-container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .top-submit-button {
+        margin-left: 0;
+    }
 }

@@ -27,8 +27,8 @@ class Admin {
             var hash = await bcrypt.hash(password, saltRounds);
             
             db.getPool().query(
-                "CALL dc.Insert_Admin(?, ?, ?, ?, ?)",
-                [email, hash, firstName, lastName, role],
+                "CALL dc.Insert_Admin(?, ?, ?, ?, ?, ?)",
+                [email, hash, firstName, lastName, role, "active"],
                 (error, result) => {
                     if(error) {
                         console.error(error);

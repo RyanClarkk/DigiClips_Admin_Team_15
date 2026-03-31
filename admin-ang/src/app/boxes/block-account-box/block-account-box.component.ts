@@ -9,7 +9,7 @@ import { UserAccount } from '../../interfaces/userAccount';
 @Component({
   selector: 'app-block-account-box',
   templateUrl: './block-account-box.component.html',
-  styleUrls: ['./block-account-box.component.css'],
+  styleUrl: './block-account-box.component.css',
   imports: [CommonModule]
 })
 export class BlockAccountBoxComponent extends BoxBaseComponent implements OnInit {
@@ -18,6 +18,7 @@ export class BlockAccountBoxComponent extends BoxBaseComponent implements OnInit
   existingAccountResults: UserAccount[] = [];
   blockedAccountResults: UserAccount[] = []; //  NEW
   currentUser: User;
+  searchTerm = '';
 
   constructor(
     private router: Router,
@@ -31,6 +32,37 @@ export class BlockAccountBoxComponent extends BoxBaseComponent implements OnInit
     this.getUsers();
   }
 
+  get filteredBlockedAccountResults(): UserAccount[] {
+    const term = this.searchTerm.trim().toLowerCase();
+    if (!term) {
+      return this.blockedAccountResults;
+    }
+
+    return this.blockedAccountResults.filter((account) => {
+      const email = (account.email || '').toLowerCase();
+      const firstName = (account.firstName || '').toLowerCase();
+      const lastName = (account.lastName || '').toLowerCase();
+      return email.includes(term) || firstName.includes(term) || lastName.includes(term);
+    });
+  }
+
+  get blockedCount(): number {
+    return this.blockedAccountResults.length;
+  }
+
+  get hasPendingBlockedChanges(): boolean {
+    return this.blockedAccountResults.some((account) => !!account.accept || !!account.delete);
+  }
+
+  onSearchInput(event: Event): void {
+    const target = event.target as HTMLInputElement | null;
+    this.searchTerm = target?.value || '';
+  }
+
+  clearSearch(): void {
+    this.searchTerm = '';
+  }
+
   //  Updated getUsers() with blocked user logic & fixed type comparisons
   getUsers(): void {
     this.authService.getFilteredUsers().subscribe(
@@ -39,16 +71,21 @@ export class BlockAccountBoxComponent extends BoxBaseComponent implements OnInit
         this.existingAccountResults = res.verifiedUsers || [];
 
         if (res.blockedUsers) {
-          this.blockedAccountResults = res.blockedUsers;
+          this.blockedAccountResults = (res.blockedUsers || []).map((u: UserAccount) => ({
+            ...u,
+            accept: false,
+            delete: false,
+            clear: false
+          }));
         } else {
           const allUsers = [
             ...(res.unverifiedUsers || []),
             ...(res.verifiedUsers || [])
           ];
           //  only numeric check to avoid TS2367 warning
-          this.blockedAccountResults = allUsers.filter(
-            (u: UserAccount) => u.isBlocked === 1
-          );
+          this.blockedAccountResults = allUsers
+            .filter((u: UserAccount) => u.isBlocked === 1)
+            .map((u: UserAccount) => ({ ...u, accept: false, delete: false, clear: false }));
         }
       },
       error => console.error(' Error loading users:', error)
@@ -118,6 +155,24 @@ export class BlockAccountBoxComponent extends BoxBaseComponent implements OnInit
     account.block = !account.block;
   }
 
+  toggleUnblock(account: UserAccount, $event?: Event): void {
+    if ($event) {
+      $event.stopPropagation();
+    }
+    const next = !account.accept;
+    account.accept = next;
+    account.delete = false;
+  }
+
+  toggleDelete(account: UserAccount, $event?: Event): void {
+    if ($event) {
+      $event.stopPropagation();
+    }
+    const next = !account.delete;
+    account.delete = next;
+    account.accept = false;
+  }
+
   // =============================
   // Existing user actions
   // =============================
@@ -180,6 +235,24 @@ export class BlockAccountBoxComponent extends BoxBaseComponent implements OnInit
         console.error(' Error verifying new users:', error);
         this.getUsers();
       }
+    );
+  }
+
+  submitBlockedChanges(): void {
+    const toUnblock: UserAccount[] = [];
+    const toDelete: UserAccount[] = [];
+
+    for (const account of this.blockedAccountResults) {
+      if (account.accept) {
+        toUnblock.push(account);
+      } else if (account.delete) {
+        toDelete.push(account);
+      }
+    }
+
+    this.authService.updateBlockedUsers(toUnblock, toDelete).subscribe(
+      () => this.getUsers(),
+      () => this.getUsers()
     );
   }
 

@@ -45,10 +45,15 @@ export class UserStateService { //  note the "export" here
             ? res.filtered.unverifiedUsers
             : [];
 
+          const blocked = Array.isArray(res.filtered?.blockedUsers)
+            ? res.filtered.blockedUsers
+            : [];
+
           const allUsers = [
             ...admins.map(a => ({ ...a, source: 'Admins', status: 'Admin' })),
             ...verified.map(u => ({ ...u, source: 'Verified Users', status: 'Verified' })),
             ...unverified.map(u => ({ ...u, source: 'Unverified Users', status: 'Unverified' })),
+            ...blocked.map(u => ({ ...u, source: 'Blocked Users', status: 'Blocked' })),
           ];
 
           const normalized = allUsers.map(u => {
@@ -68,7 +73,8 @@ export class UserStateService { //  note the "export" here
           });
 
           console.log(`Loaded ${normalized.length} total users`);
-          this.mergeUsers(normalized);
+          // Refresh snapshot from backend to prevent stale "Unknown" entries.
+          this.allUsersSource.next(normalized);
         },
         error: (err) => {
           console.error(' Error fetching users:', err);
