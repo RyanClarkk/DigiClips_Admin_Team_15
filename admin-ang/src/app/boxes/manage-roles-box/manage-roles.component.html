@@ -1,0 +1,47 @@
+<div class="box" [ngStyle]="{
+    'width': width,
+    'height': height,
+    'background-color': backgroundColor,
+    'border-radius': borderRadius
+  }">
+  
+  
+  <h3 class="title">Manage Roles</h3>
+  <div class="table-container">
+	<table id="accountTable" class="status-table">
+		<thead class="status-table-header">
+			<tr>
+				<th style="width: 10%;">Role Name</th>
+                <th style="width: 10%;">Edit Permissions</th>
+         		<th style="width: 10%;">Delete</th>
+			</tr>
+		</thead>
+		<tbody>
+            <ng-container *ngFor="let role of roleResults">
+                <tr *ngIf="role.id > 2" class="notranslate">
+                    <td style="width: 10%;">
+                        <input [value] = "role.name" [(ngModel)]="role.name" (ngModelChange)="role.nameModified = true"> 
+                    </td>
+                    <td>
+                        <input [value] = "role.permissions" [(ngModel)]="role.permissions" (ngModelChange)="role.permissionsModified = true" style = "width: 400px">
+                    </td>
+                    <td>
+                        @if(role.id > 2) {
+                            <input [checked]="role.delete" (click)="checkboxClickDeleteRole($event, role)" class="checkBox" type="radio" />
+                        }
+                    </td> 
+                </tr>
+            </ng-container>
+		</tbody>
+	</table>
+</div>
+</div>
+
+<div class="button-container">
+    <button [disabled] = "!canSubmitRoleChanges" (click)="updateSelectedRoles()" class="btn btn-outline-primary submit-button">
+        Submit Role Changes ({{pendingRoleChanges}})
+    </button>
+    <button (click)="AddNewRole()" class="btn btn-outline-primary submit-button">
+        Add New
+    </button>
+</div>

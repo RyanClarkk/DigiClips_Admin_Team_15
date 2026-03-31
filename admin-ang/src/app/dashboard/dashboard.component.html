@@ -1,0 +1,428 @@
+<mat-toolbar class="navbar-theme">
+  <button mat-button routerLink="/dashboard" class="navbar-header">Digiclips Administration</button>
+  <!-- spacer --><span class="navbar-spacer"></span>
+  <mat-form-field style="margin-top: 10px;">
+    <mat-label>Dashboard Preset</mat-label>
+    <select matNativeControl [(ngModel)]="selectedBoxCategory">
+      <option *ngIf="auth.hasPermission('customerSupport')" value="customer-support">Customer Support</option>
+      <option *ngIf="auth.hasPermission('backendAnalyst')" value="backend-analyst">Backend Analyst</option>
+      <option *ngIf="auth.hasPermission('graphs')" value="graphs">Graphs</option>
+      <option *ngIf="auth.hasPermission('manageAdministrators')" value="manage-administrators">Manage Administrators</option>
+      <option value="show-all">Show All</option>
+    </select>
+  </mat-form-field>
+
+  <button mat-icon-button class="help-button" (click)="openHelpDialog()">
+    <mat-icon>help_outline</mat-icon>
+  </button>
+
+  <button mat-button>
+    {{auth.currentUserTitle}}
+  </button>
+
+  <button mat-button *ngIf="auth.isAuthenticated()" (click)="logout()" routerLink="/login" class="logout-button">Log out</button>
+</mat-toolbar>
+
+<button mat-fab class="dark-mode-toggle" (click)="toggleDarkMode()">
+  <mat-icon>{{ darkMode ? 'light_mode' : 'dark_mode' }}</mat-icon>
+</button>
+
+<!-- Conditionally Display Boxes -->
+
+<div *ngIf="selectedBoxCategory === 'manage-administrators'">
+  @if(auth.hasPermission("manageAdministrators")) {
+    <div class="boxes">
+      <app-manage-admins-box
+        width="1520px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-manage-admins-box>
+    </div>
+
+    <div class="boxes">
+      <app-manage-roles-box
+        width="1520px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-manage-roles-box>
+    </div>
+  }
+
+  @else {
+    You do not have permission to view this admin panel.<br>Contact a super administrator if you believe this to be an error.
+  }
+</div>
+
+<div *ngIf="selectedBoxCategory === 'customer-support'">
+  @if(auth.hasPermission("customerSupport")) {
+    <div class = "boxes">
+      <app-verify-account-box
+        width="1520px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-verify-account-box>
+
+      <app-block-account-box
+        width="1520px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-block-account-box>
+    </div>
+
+    <div class="boxes">
+      <app-add-customer-box
+        width="300px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-add-customer-box>
+
+      <app-reset-guest-searches-box
+        width="300px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-reset-guest-searches-box>
+
+      <app-demo-requests-box
+        width="900px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-demo-requests-box>
+    </div>
+  }
+
+  @else {
+    You do not have permission to view this admin panel.<br>Contact a super administrator if you believe this to be an error.
+  }
+</div>
+
+<div *ngIf="selectedBoxCategory === 'backend-analyst'">
+  @if(auth.hasPermission("backendAnalyst")) {
+    <div class = "boxes">
+      <app-machine-status-box
+        width="300px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-machine-status-box>
+
+      <app-error-table-box
+        width="750px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-error-table-box>
+
+      <app-file-upload
+        width="300px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-file-upload>
+    </div>
+
+    <div class="boxes">
+      <app-fetch-error-frequency-box
+        width="400px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-fetch-error-frequency-box>
+
+      <app-fetch-adapter-error-box
+        width="400px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-fetch-adapter-error-box>
+
+      <app-fetch-error-year-freq-box
+        width="400px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-fetch-error-year-freq-box>
+
+      <app-backend-health-box
+        width="400px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-backend-health-box>
+
+      <app-system-monitoring-box
+        width="920px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-system-monitoring-box>
+    </div>
+  }
+
+  @else {
+    You do not have permission to view this admin panel.<br>Contact a super administrator if you believe this to be an error.
+  }
+</div>
+
+<div *ngIf="selectedBoxCategory === 'graphs'">
+  @if(auth.hasPermission("graphs")) {
+    <div class = "boxes">
+      <app-fetch-error-frequency-box
+        width="400px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-fetch-error-frequency-box>
+
+      <app-fetch-adapter-error-box
+        width="400px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-fetch-adapter-error-box>
+
+      <app-fetch-error-year-freq-box
+        width="400px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-fetch-error-year-freq-box>
+
+      <app-fetch-ffmpeg-adapter-year-freq-graph-box
+        width="400px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-fetch-ffmpeg-adapter-year-freq-graph-box>
+
+      <app-fetch-ffmpeg-error-year-freq-graph-box
+        width="400px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-fetch-ffmpeg-error-year-freq-graph-box>
+
+      <app-fetch-ffmpeg-frequency-graph-box
+        width="400px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-fetch-ffmpeg-frequency-graph-box>
+
+      <app-fetch-ffmpeg-station-frequency-graph-box
+        width="400px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-fetch-ffmpeg-station-frequency-graph-box>
+    </div>
+  }
+
+  @else {
+    You do not have permission to view this admin panel.<br>Contact a super administrator if you believe this to be an error.
+  }
+</div>
+
+<div *ngIf="selectedBoxCategory === 'show-all'">
+  @if(auth.hasPermission("backendAnalyst")) {
+    <div class = "boxes">
+      <!-- 🔹 Machine / Error / Upload -->
+      <app-machine-status-box
+        width="300px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-machine-status-box>
+
+      <app-error-table-box
+        width="750px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-error-table-box>
+
+      <app-file-upload
+        width="300px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-file-upload>
+
+      <app-backend-health-box
+        width="300px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-backend-health-box>
+
+      <app-system-monitoring-box
+        width="760px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-system-monitoring-box>
+    </div>
+
+    <div class="boxes">
+      <!-- Search All Users-->
+      <app-search-all-users-box
+        width="750px"
+        height="450px"
+        backgroundColor="#4E5165"
+        borderRadius="10px">
+      </app-search-all-users-box>
+
+      <!-- User Growth -->
+      <app-user-status-graph-box
+        width="550px"
+        height="450px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-user-status-graph-box>
+    </div>
+
+    <div class="boxes">
+      <!-- AI Media Insights + System Analytics same row -->
+      <app-media-analytics-box
+        width="600px"
+        height="500px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-media-analytics-box>
+
+      <!--System Analytics -->
+      <app-system-analytics-box
+        width="600px"
+        height="450px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-system-analytics-box>
+    </div>
+  }
+
+  @if(auth.hasPermission("backendAnalyst") || auth.hasPermission("graphs")) {
+    <div class="boxes">
+      <app-fetch-error-frequency-box
+        width="400px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-fetch-error-frequency-box>
+
+      <app-fetch-adapter-error-box
+        width="400px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-fetch-adapter-error-box>
+
+      <app-fetch-error-year-freq-box
+        width="400px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-fetch-error-year-freq-box>
+
+      @if(auth.hasPermission("graphs")) {
+        <app-fetch-ffmpeg-adapter-year-freq-graph-box
+          width="400px"
+          height="300px"
+          backgroundColor="#4E5165"
+          borderRadius="15px">
+        </app-fetch-ffmpeg-adapter-year-freq-graph-box>
+
+        <app-fetch-ffmpeg-error-year-freq-graph-box
+          width="400px"
+          height="300px"
+          backgroundColor="#4E5165"
+          borderRadius="15px">
+        </app-fetch-ffmpeg-error-year-freq-graph-box>
+
+        <app-fetch-ffmpeg-frequency-graph-box
+          width="400px"
+          height="300px"
+          backgroundColor="#4E5165"
+          borderRadius="15px">
+        </app-fetch-ffmpeg-frequency-graph-box>
+
+        <app-fetch-ffmpeg-station-frequency-graph-box
+          width="400px"
+          height="300px"
+          backgroundColor="#4E5165"
+          borderRadius="15px">
+        </app-fetch-ffmpeg-station-frequency-graph-box>
+      }
+    </div>
+  }
+
+  @if(auth.hasPermission("customerSupport")) {
+    <div class="boxes">
+      <app-verify-account-box
+        width="1200px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-verify-account-box>
+
+      <app-block-account-box
+        width="1200px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-block-account-box>
+    </div>
+
+    <div class="boxes">
+      <app-add-customer-box
+        width="300px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-add-customer-box>
+
+      <app-reset-guest-searches-box
+        width="300px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-reset-guest-searches-box>
+
+      <app-demo-requests-box
+        width="900px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-demo-requests-box>
+    </div>
+  }
+
+  @if(auth.hasPermission("manageAdministrators")) {
+    <div class="boxes">
+      <app-manage-admins-box
+        width="1520px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-manage-admins-box>
+    </div>
+
+    <div class="boxes">
+      <app-manage-roles-box
+        width="1520px"
+        height="300px"
+        backgroundColor="#4E5165"
+        borderRadius="15px">
+      </app-manage-roles-box>
+    </div>
+  }
+
+  @if(auth.currentUserValue.role && auth.currentUserValue.role.id == 1) {
+    You do not have currently have permission to access the Digiclips Administration system.<br>Contact a super administrator if you believe this to be an error.
+  }
+</div>

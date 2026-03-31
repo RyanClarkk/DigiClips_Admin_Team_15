@@ -1,0 +1,101 @@
+<div class="monitor-card"
+     [style.width]="width"
+     [style.height]="height"
+     [style.backgroundColor]="backgroundColor"
+     [style.borderRadius]="borderRadius">
+  <div class="header">
+    <h3>System Monitoring</h3>
+    <button class="refresh-btn" (click)="refreshNow()">Refresh</button>
+  </div>
+
+  <div class="summary">
+    <span><span class="metric-name">Total Hosts:</span> <strong>{{ totalHosts() }}</strong></span>
+    <span><span class="metric-name">Active:</span> <strong class="ok">{{ countBy(0) }}</strong></span>
+    <span><span class="metric-name">Reachable:</span> <strong class="warn">{{ countBy(1) }}</strong></span>
+    <span><span class="metric-name">Pending:</span> <strong class="warn">{{ countBy(2) }}</strong></span>
+    <span><span class="metric-name">Error:</span> <strong class="bad">{{ countBy(3) }}</strong></span>
+    <span><span class="metric-name">Backend:</span> <strong [ngClass]="backendStateClass()">{{ backendState() }}</strong></span>
+    <span><span class="metric-name">DB:</span> <strong [ngClass]="dbStateClass()">{{ dbState() }}</strong></span>
+  </div>
+
+  <div class="error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+  <div class="content-grid">
+    <div class="table-wrap">
+      <div class="table-actions">
+        <button
+          class="filter-btn"
+          [class.active]="tableFilter === 'all'"
+          (click)="tableFilter = 'all'">
+          All
+        </button>
+        <button
+          class="filter-btn"
+          [class.active]="tableFilter === 'errors'"
+          (click)="tableFilter = 'errors'">
+          Errors Only
+        </button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Host</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let machine of visibleStatuses()">
+            <td>{{ machine.host_name }}</td>
+            <td>
+              <span [ngClass]="{
+                'ok': machine.status === 0,
+                'warn': machine.status === 1 || machine.status === 2,
+                'bad': machine.status === 3
+              }">
+                {{
+                  machine.status === 0 ? 'Active' :
+                  machine.status === 1 ? 'Reachable' :
+                  machine.status === 2 ? 'Pending' : 'Error'
+                }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <aside class="side-panel" *ngIf="overview">
+      <h4>Service Snapshot</h4>
+      <div class="meta">
+        <span>Overall: <strong [ngClass]="{
+          'ok': overallStatus() === 'healthy',
+          'warn': overallStatus() === 'degraded',
+          'bad': overallStatus() === 'critical'
+        }">{{ overallStatus() }}</strong></span>
+        <span>Alerts Job: <strong>{{ overview.services.subscriberAlerts.status }}</strong></span>
+        <span>Email: <strong>{{ overview.services.email.status }}</strong></span>
+        <span>Requests: <strong>{{ overview.requests.totalRequests }}</strong></span>
+        <span title="API error rate is based on backend HTTP 5xx responses.">
+          API Error Rate:
+          <strong [ngClass]="apiErrorRateClass()">{{ errorRatePercent() }}</strong>
+        </span>
+        <span title="Host error rate is based on hosts currently in Error state.">
+          Host Error Rate:
+          <strong [ngClass]="hostErrorRateClass()">{{ hostErrorRatePercent() }}</strong>
+        </span>
+      </div>
+
+      <h4 *ngIf="slowEndpoints().length > 0">Slowest Endpoints</h4>
+      <div class="slow-row" *ngIf="slowEndpoints().length > 0">
+        <span *ngFor="let endpoint of slowEndpoints()">
+          {{ endpoint.path }} ({{ endpoint.avgMs | number:'1.0-0' }}ms)
+        </span>
+      </div>
+
+      <h4 *ngIf="missingConfiguredHosts().length > 0">Configured but Not Detected</h4>
+      <div class="slow-row" *ngIf="missingConfiguredHosts().length > 0">
+        <span *ngFor="let host of missingConfiguredHosts()">{{ host }}</span>
+      </div>
+    </aside>
+  </div>
+</div>

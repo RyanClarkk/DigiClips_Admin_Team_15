@@ -1,0 +1,30 @@
+.analytics-card {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  overflow: hidden;
+  color: white;
+}
+
+.chart-wrapper {
+  flex: 1;
+  overflow: hidden;
+}
+
+canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.updated-time {
+  font-size: 0.85rem;
+  color: #ddd;
+  text-align: right;
+  margin-top: 8px;
+}
+
+.loading-msg {
+  text-align: center;
+  color: #ccc;
+  margin-bottom: 10px;
+}

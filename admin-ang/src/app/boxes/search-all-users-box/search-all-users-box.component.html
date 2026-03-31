@@ -1,0 +1,65 @@
+<mat-card class="search-card"
+  [style.width]="width"
+  [style.height]="height"
+  [style.background-color]="backgroundColor"
+  [style.border-radius]="borderRadius">
+  
+  <h3 style="margin-bottom: 10px; font-weight: 600; color: #ffffff;">
+    Search All Users
+  </h3>
+
+  <mat-form-field appearance="outline" class="search-input">
+    <mat-label>Search by name, email, or role</mat-label>
+    <input
+      matInput
+      [(ngModel)]="searchQuery"
+      (input)="onSearch()"
+      placeholder="Enter keyword..."
+    />
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+
+  <div *ngIf="loading" class="loading">Loading...</div>
+
+  <div *ngIf="!loading && searchResults.length === 0 && searchQuery">
+    <p>No users found.</p>
+  </div>
+
+  <div *ngIf="!loading && searchResults.length > 0" class="results">
+    <table>
+      <thead>
+        <tr>
+          <th>Email</th>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>Status</th>
+          <th>Source</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of searchResults">
+          <td>{{ user.email }}</td>
+          <td>{{ user.firstName || '-' }}</td>
+          <td>{{ user.lastName || '-' }}</td>
+          <td>
+            <span [ngClass]="getBadgeClass(user.statusLabel, user.source)">
+              {{ user.statusLabel }}
+            </span>
+          </td>
+          <td>
+            <span
+              class="source-badge"
+              [ngClass]="{
+                'source-verified': user.source?.toLowerCase().includes('verified'),
+                'source-unverified': user.source?.toLowerCase().includes('unverified'),
+                'source-admin': user.source?.toLowerCase().includes('admin')
+              }"
+            >
+              {{ user.source }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</mat-card>

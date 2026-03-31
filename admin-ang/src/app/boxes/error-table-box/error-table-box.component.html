@@ -1,0 +1,64 @@
+<div class="box" [ngStyle]="{
+    'width': width,
+    'height': height,
+    'background-color': backgroundColor,
+    'border-radius': borderRadius
+  }">
+  <h3 class="title">Error Table</h3>
+  <div class="table-container">
+    <table id="errorTable" class="status-table">
+      <thead class="status-table-header">
+        <tr>
+          <th style="width: 15%;"></th>
+          <th style="width: 70%;">
+            <select [(ngModel)]="sortBy" (change)="filterErrors()">
+              <option *ngFor="let field of fields">{{field}}</option>
+            </select>
+          </th>
+          <th (click)="toggleSort()" style="cursor: pointer; width: 15%;">Count</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngFor="let error of sortErrorsByCount(combined_errors['keys']); let i = index">
+          <tr (click)="toggleRow(i)" style="border-top: 1px solid #DBDFFE;">
+            <td></td>
+            <td>{{ error }}</td>
+            <td>{{ combined_errors[error].length }}</td>
+          </tr>
+
+          <!-- Expanded Row -->
+          <tr class="expanded-row">
+            <td colspan="5" >
+              <div class="expandable-content" [ngClass]="{'expanded': expandedRow === i}">
+                <table class="subtable"  [ngClass]="{'expanded': expandedRow === i}">
+                  <thead>
+                    <tr>
+                      <th>Timestamp</th>
+                      <th>Hostname</th>
+                      <th>Station</th>
+                      <th>Description</th>
+                      <th>Line</th>
+                      <th>Severity</th>
+                    </tr>
+                  </thead>
+                  <ng-container *ngFor="let individualError of sortErrorsByDate(combined_errors[error])">
+                    <tbody>
+                      <tr>
+                        <td>{{ individualError.Timestamp }}</td>
+                        <td>{{ individualError.Hostname }}</td>
+                        <td>{{ individualError.Station }}</td>
+                        <td>{{ individualError.Description }}</td>
+                        <td>{{ individualError.Line }}</td>
+                        <td>{{ individualError.Severity }}</td>
+                      </tr>
+                    </tbody>
+                  </ng-container>
+                </table>
+              </div>
+            </td>
+          </tr>
+        </ng-container>
+      </tbody>
+    </table>
+  </div>
+</div>

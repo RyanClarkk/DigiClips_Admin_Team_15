@@ -1,0 +1,67 @@
+<div class="box" [ngStyle]="{
+    'width': width,
+    'height': height,
+    'background-color': backgroundColor,
+    'border-radius': borderRadius
+  }">
+  
+  
+  <h3 class="title">Manage Administrators</h3>
+  <div class="table-container">
+	<table id="accountTable" class="status-table">
+		<thead class="status-table-header">
+			<tr>
+                <th style="width: 20%;">Email</th>
+                <th style="width: 10%;">First Name</th>
+                <th style="width: 10%;">Last Name</th>
+                <th style="width: 10%;">Edit Role</th>
+                <th style="width: 10%;">Delete</th>
+			</tr>
+		</thead>
+		<tbody>
+        <tr *ngFor="let admin of adminResults" class="notranslate">
+            <td>{{ admin.email }}</td>
+            <td>{{ admin.firstName }}</td>
+            <td>{{ admin.lastName }}</td>
+            <td>
+                <select [disabled] = "!canEditAdmin(admin)" [(ngModel)]="admin.role" (ngModelChange)="admin.roleChanged = true" name="role_{{ admin.email }}">
+                    <option *ngFor="let role of roleResults" [value] = "role.id" [disabled] = "role.id == 2 && currentUser.role.id != 2">{{ role.name }}</option>
+                </select>
+            </td>
+            <td (click)="checkboxClickDeleteAdmin($event, admin)">
+                @if(canEditAdmin(admin)) {
+                    <input [checked]="admin.delete" (click)="checkboxClickDeleteAdmin($event, admin)" class="checkBox" type="radio" />
+                }
+            </td>
+        </tr>
+  
+        <tr *ngIf="showNewAdminForm" class="notranslate">
+            <td><input [(ngModel)]="newAdmin.email" placeholder="Email" name="email" /></td>
+            <td><input [(ngModel)]="newAdmin.firstName" placeholder="First Name" name="firstName" /></td>
+            <td><input [(ngModel)]="newAdmin.lastName" placeholder="Last Name" name="lastName" /></td>
+            <td>
+                <select [(ngModel)]="newAdmin.role" name="role">
+                    <option *ngFor="let role of roleResults" [value] = "role.id" [disabled] = "role.id == 2 && currentUser.role.id != 2">{{ role.name }}</option>
+                </select>
+            </td>
+            <td></td> 
+        </tr>
+    
+        <tr *ngIf="showNewAdminForm" class="notranslate">
+            <td colspan="5">
+                <input [(ngModel)]="newAdmin.password" placeholder="Password" type="password" name="password" style="width: 100%;" />
+            </td>
+        </tr>
+    </tbody>
+	</table>
+</div>
+</div>
+
+<div class="button-container">
+    <button [disabled] = "!canSubmitAdminChanges" (click)="updateSelectedAdmins()" class="btn btn-outline-primary submit-button">
+        Submit Admin Changes ({{pendingAdminChanges}})
+    </button>
+    <button [disabled] = "showNewAdminForm" (click)="AddNewAdmins()" class="btn btn-outline-primary submit-button">
+        Add New
+    </button>
+</div>

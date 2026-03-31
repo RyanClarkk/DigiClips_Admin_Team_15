@@ -1,0 +1,112 @@
+.box-container {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.box-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.box-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+.box-content {
+  padding: 16px 20px;
+  flex-grow: 1;
+  overflow: auto;
+}
+
+.loading-spinner {
+  display: flex;
+  justify-content: center;
+  padding: 30px 0;
+}
+
+.error-message {
+  background-color: #fff8f8;
+  border-radius: 4px;
+  padding: 16px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: flex-start;
+}
+
+.error-message mat-icon {
+  color: #f44336;
+  margin-right: 12px;
+}
+
+.error-message p {
+  margin: 0;
+  color: #d32f2f;
+  font-weight: 500;
+}
+
+.troubleshooting {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #ffcdd2;
+}
+
+.troubleshooting p {
+  margin: 0 0 8px;
+  font-weight: 500;
+}
+
+.troubleshooting ul {
+  margin: 0;
+  padding-left: 24px;
+}
+
+.troubleshooting li {
+  margin-bottom: 4px;
+}
+
+.no-requests {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 0;
+  color: #757575;
+}
+
+.requests-table {
+  width: 100%;
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+}
+
+.status-badge {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.status-badge.pending {
+  background-color: #fff8e1;
+  color: #f57c00;
+}
+
+.status-badge.approved {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+
+.status-badge.rejected {
+  background-color: #ffebee;
+  color: #c62828;
+} 

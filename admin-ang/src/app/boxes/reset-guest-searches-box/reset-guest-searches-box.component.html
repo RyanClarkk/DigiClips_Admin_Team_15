@@ -1,0 +1,37 @@
+<div class="box-container" 
+  [ngStyle]="{
+    'width': width,
+    'height': height,
+    'background-color': backgroundColor, 
+    'border-radius': borderRadius,
+    'box-shadow': '0px 8px 16px 0px rgba(0,0,0,0.2)'
+  }">
+  <div class="box-header">
+    <h2>Reset Guest Searches</h2>
+  </div>
+  <div class="box-content">
+    <div class="description">
+      <p>Resetting guest searches will clear all search limits for all guest users. This action cannot be undone.</p>
+      <p>Use this feature when you want to reset the 5-search limit for all guest users immediately.</p>
+      
+      <div *ngIf="hasError" class="error-message">
+        <mat-icon>error</mat-icon>
+        <p>{{ errorMessage }}</p>
+        <div class="troubleshooting">
+          <p>Troubleshooting:</p>
+          <ul>
+            <li>Make sure the Admin backend server is running</li>
+            <li>Make sure the Search Engine server is running</li>
+            <li>Check that both servers have the latest code updates</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="action-container">
+      <button mat-raised-button color="warn" [disabled]="isResetting" (click)="resetGuestSearches()">
+        <mat-icon>refresh</mat-icon>
+        {{ isResetting ? 'Resetting...' : 'Reset All Guest Searches' }}
+      </button>
+    </div>
+  </div>
+</div> 

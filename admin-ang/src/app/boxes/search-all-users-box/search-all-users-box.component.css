@@ -1,0 +1,208 @@
+/* ================================
+   SEARCH BOX CARD STYLING
+================================ */
+.search-card {
+  color: #e4e6eb;
+  padding: 22px;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  font-family: "Inter", "Segoe UI", Roboto, sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+
+/* Contain the results in a scrollable region */
+.results {
+  flex: 1;
+  overflow-y: auto;
+  max-height: calc(100% - 140px); /* fits below the search bar and title */
+  padding-right: 6px;
+  margin-top: 8px;
+}
+
+
+
+/*  Sticky table header */
+.results table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+
+.results thead th {
+  position: sticky;
+  top: 0;
+  background-color: #4e5165; /* same as card background */
+  color: #ffffff;
+  z-index: 2;
+  border-bottom: 2px solid #666a80;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 8px 6px;
+}
+
+
+
+/* Keep cells aligned */
+.results tbody td {
+  padding: 8px 6px;
+  border-bottom: 1px solid #5c5f75;
+}
+
+/* Optional: make scrollbar minimal */
+.results::-webkit-scrollbar {
+  width: 6px;
+}
+.results::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+
+
+
+
+
+.search-card h3 {
+  font-weight: 600;
+  margin-bottom: 12px;
+  font-size: 18px;
+  color: #ffffff;
+  letter-spacing: 0.3px;
+}
+
+/* ================================
+   INPUT FIELD
+================================ */
+.search-input {
+  width: 100%;
+}
+
+/* Make only the typing area white */
+::ng-deep input[matInput] {
+  background-color: #ffffff !important;  /* white typing area */
+  color: #000 !important;                 /* black text for visibility */
+  border-radius: 4px;                     /* slight rounding */
+  padding: 4px 22px !important;
+}
+
+/* Optional: keep placeholder readable */
+::ng-deep input[matInput]::placeholder {
+  color: #666 !important;
+}
+
+/* Keep icon aligned and neutral */
+::ng-deep .mat-mdc-form-field-suffix .mat-icon {
+  color: #888 !important;
+}
+
+
+
+
+
+
+mat-form-field {
+  font-size: 14px;
+}
+
+input[matInput] {
+  color: #ffffff;
+  font-size: 14px;
+  letter-spacing: 0.2px;
+}
+
+mat-icon {
+  color: #b0b3c4;
+}
+
+/* ================================
+   TABLE STYLING
+================================ */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+th {
+  text-align: left;
+  padding: 10px 6px;
+  color: #d0d3db;
+  font-weight: 600;
+  border-bottom: 1px solid #666a80;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+td {
+  padding: 8px 6px;
+  border-bottom: 1px solid #5c5f75;
+  color: #f5f6f8;
+  letter-spacing: 0.2px;
+}
+
+/* Hover effect for better UX */
+.results table tbody tr {
+  transition: background-color 0.25s ease;
+}
+.results table tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* ================================
+   STATUS BADGES
+================================ */
+.badge {
+  display: inline-block;
+  min-width: 70px;
+  text-align: center;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 13px;
+  text-transform: capitalize;
+}
+
+.badge-verified {
+  background-color: #2ecc71;
+  color: #fff;
+}
+
+.badge-unverified {
+  background-color: #f1c40f;
+  color: #222;
+}
+
+.badge-blocked {
+  background-color: #e74c3c;
+  color: #fff;
+}
+
+/* ================================
+   SOURCE BADGES
+================================ */
+.source-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 13px;
+  color: white;
+}
+
+.source-verified {
+  background-color: #2ecc71;
+}
+
+.source-unverified {
+  background-color: #f1c40f;
+  color: #222;
+}
+
+.source-admin {
+  background-color: #3498db;
+}

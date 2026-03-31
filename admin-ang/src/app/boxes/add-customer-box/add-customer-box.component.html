@@ -1,0 +1,66 @@
+<div class="box" [ngStyle]="{
+  'width': width,
+  'height': height,
+  'background-color': backgroundColor,
+  'border-radius': borderRadius
+}">
+  <h3 class="title">Add New Customer</h3>
+  
+  <div *ngIf="message" class="message" [ngClass]="{'success-message': messageType === 'success', 'error-message': messageType === 'error'}">
+    {{ message }}
+  </div>
+  
+  <div class="form-container">
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="firstName">First Name</label>
+        <input 
+          type="text" 
+          id="firstName" 
+          name="firstName"
+          [(ngModel)]="firstName"
+          required
+        >
+      </div>
+      
+      <div class="form-group">
+        <label for="lastName">Last Name</label>
+        <input 
+          type="text" 
+          id="lastName" 
+          name="lastName"
+          [(ngModel)]="lastName"
+          required
+        >
+      </div>
+      
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email"
+          [(ngModel)]="email"
+          required
+          email
+        >
+      </div>
+      
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input 
+          type="password" 
+          id="password" 
+          name="password"
+          [(ngModel)]="password"
+          required
+          minlength="8"
+        >
+      </div>
+      
+      <div class="button-container">
+        <button type="submit" class="upload-button">Add Customer</button>
+      </div>
+    </form>
+  </div>
+</div>

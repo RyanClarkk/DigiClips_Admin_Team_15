@@ -1,0 +1,18 @@
+/* help-dialog.component.scss */
+mat-dialog-content {
+    padding: 16px;
+  }
+  
+  mat-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+  }
+  
+  button {
+    background-color: #6200ea;
+    color: white;
+  }
+  
+  .section-button {
+    margin-right: 8px;
+  }

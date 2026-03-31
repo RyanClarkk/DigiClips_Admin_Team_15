@@ -1,0 +1,37 @@
+<div class="health-card"
+     [style.width]="width"
+     [style.height]="height"
+     [style.backgroundColor]="backgroundColor"
+     [style.borderRadius]="borderRadius">
+  <div class="header">
+    <h3>Backend Health (Real)</h3>
+    <button class="refresh-btn" (click)="refreshNow()">Refresh</button>
+  </div>
+
+  <p class="subtitle">Live API + DB monitoring from backend endpoint.</p>
+
+  <div *ngIf="loading" class="loading">Loading health...</div>
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+  <div *ngIf="health" class="content">
+    <div class="row">
+      <span>Overall</span>
+      <strong [class.ok]="health.status === 'healthy'" [class.bad]="health.status !== 'healthy'">{{ health.status }}</strong>
+    </div>
+    <div class="row">
+      <span>API</span>
+      <strong [class.ok]="health.api.status === 'up'" [class.bad]="health.api.status !== 'up'">{{ health.api.status }}</strong>
+    </div>
+    <div class="row">
+      <span>Database</span>
+      <strong [class.ok]="health.database.status === 'up'" [class.bad]="health.database.status !== 'up'">{{ health.database.status }}</strong>
+    </div>
+    <div class="row"><span>DB Response</span><strong>{{ health.database.responseTimeMs }} ms</strong></div>
+    <div class="row"><span>Uptime</span><strong>{{ formatUptime(health.api.uptimeSeconds) }}</strong></div>
+    <div class="row"><span>Host</span><strong>{{ health.api.hostname }}</strong></div>
+    <div class="row"><span>Heap Used</span><strong>{{ formatMb(health.memory.heapUsed) }}</strong></div>
+    <div class="row"><span>RSS</span><strong>{{ formatMb(health.memory.rss) }}</strong></div>
+    <div class="row"><span>Checked</span><strong>{{ health.api.timestamp | date:'shortTime' }}</strong></div>
+  </div>
+</div>
+

@@ -1,0 +1,96 @@
+<div class="box-container" 
+  [ngStyle]="{
+    'width': width,
+    'height': height,
+    'background-color': backgroundColor, 
+    'border-radius': borderRadius,
+    'box-shadow': '0px 8px 16px 0px rgba(0,0,0,0.2)'
+  }">
+  <div class="box-header">
+    <h2>Demo Requests</h2>
+    <button mat-icon-button (click)="loadDemoRequests()" matTooltip="Refresh">
+      <mat-icon>refresh</mat-icon>
+    </button>
+  </div>
+
+  <div class="box-content">
+    <div *ngIf="isLoading" class="loading-spinner">
+      <mat-spinner diameter="40"></mat-spinner>
+    </div>
+
+    <div *ngIf="hasError" class="error-message">
+      <mat-icon>error</mat-icon>
+      <p>{{ errorMessage }}</p>
+      <div class="troubleshooting">
+        <p>Troubleshooting:</p>
+        <ul>
+          <li>Make sure the Admin backend server is running</li>
+          <li>Make sure the Search Engine server is running</li>
+          <li>Check that both servers have the latest code updates</li>
+        </ul>
+      </div>
+    </div>
+
+    <div *ngIf="!isLoading && !hasError && demoRequests.length === 0" class="no-requests">
+      <p>No demo requests available.</p>
+    </div>
+
+    <div *ngIf="!isLoading && demoRequests.length > 0" class="requests-table">
+      <table mat-table [dataSource]="demoRequests" class="mat-elevation-z2">
+        <!-- Email Column -->
+        <ng-container matColumnDef="email">
+          <th mat-header-cell *matHeaderCellDef>Email</th>
+          <td mat-cell *matCellDef="let request">{{ request.email }}</td>
+        </ng-container>
+
+        <!-- IP Address Column -->
+        <ng-container matColumnDef="ipAddress">
+          <th mat-header-cell *matHeaderCellDef>IP Address</th>
+          <td mat-cell *matCellDef="let request">{{ request.ip_address }}</td>
+        </ng-container>
+
+        <!-- Status Column -->
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>Status</th>
+          <td mat-cell *matCellDef="let request">
+            <span class="status-badge" [ngClass]="request.status">
+              {{ request.status | titlecase }}
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- Date Column -->
+        <ng-container matColumnDef="date">
+          <th mat-header-cell *matHeaderCellDef>Request Date</th>
+          <td mat-cell *matCellDef="let request">{{ request.created_at | date:'medium' }}</td>
+        </ng-container>
+
+        <!-- Actions Column -->
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>Actions</th>
+          <td mat-cell *matCellDef="let request">
+            <button 
+              mat-icon-button 
+              color="primary" 
+              (click)="approveDemoRequest(request.id)"
+              [disabled]="request.status !== 'pending'"
+              matTooltip="Approve Request">
+              <mat-icon>check_circle</mat-icon>
+            </button>
+            <button 
+              mat-icon-button 
+              color="warn" 
+              (click)="rejectDemoRequest(request.id)"
+              [disabled]="request.status !== 'pending'"
+              matTooltip="Reject Request">
+              <mat-icon>cancel</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+    </div>
+  </div>
+</div> 

@@ -1,0 +1,60 @@
+html, body {
+    height: 100%; /* Ensure full height */
+    margin: 0; /* Remove default margins */
+  }
+  
+  .login-container {
+    display: flex;
+    flex-direction: column; /* Stack items vertically */
+    align-items: center; /* Center items horizontally */
+    justify-content: center; /* Center items vertically */
+    height: 90vh; /* Use full viewport height */
+    /*background-color: #f4f4f4; /* Soft background color */
+  }
+  
+  .banner {
+    width: 100%;
+    background-color: #dbdada; /* Banner color */
+    color: black;
+    text-align: center;
+    padding: 20px 0; /* Adjust padding for visual appeal */
+  }
+
+  .banner-text {
+    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+  }
+  
+  .login-box {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    width: 100%; /* Make it responsive */
+    max-width: 400px; /* Set a max width */
+  }
+  
+  .form-group {
+    margin-bottom: 16px;
+  }
+  
+  .full-width {
+    width: 100%;
+  }
+  
+  .alert {
+    margin-top: 10px;
+    text-align: center;
+  }
+  
+  :host {
+    display: block;
+  }
+  
+  .mat-form-field {
+    width: 100%;
+  }
+
+  .mat-mdc-card-header {
+    padding: 0;
+  }

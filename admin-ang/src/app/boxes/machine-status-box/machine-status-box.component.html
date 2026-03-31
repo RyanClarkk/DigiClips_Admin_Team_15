@@ -1,0 +1,46 @@
+<div class="box" [ngStyle]="{
+  'width': width,
+  'height': height,
+  'background-color': backgroundColor,
+  'border-radius': borderRadius
+}">
+  <h3 class="title">Machine Status</h3>
+  <!-- Additional content related to machine status can go here -->
+
+  <div class="table-container">
+  <table id="machineTable" class="status-table">
+    <thead class="status-table-header">
+      <tr>
+        <th>
+          Host Name
+        </th>
+        <th>
+          Status
+        </th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <ng-container *ngFor="let machineStatus of statuses; let i = index">
+        <tr (click)="setExpandedRow(i)" style="border-top: 1px solid #DBDFFE;">
+          <td>
+            {{machineStatus.host_name}}
+          </td>
+          <td>
+            <div class="status-circle" [ngClass]="getStatusClass(machineStatus.status)"></div>
+          </td>
+        </tr>
+
+        <!-- Expanded Row -->
+        <tr class="expanded-row">
+          <td colspan="5" >
+            <div class="expandable-content" [ngClass]="{'expanded': expandedRow === i}">
+              <p style="padding: 10px">{{ getStatusMessage(machineStatus) }}</p>
+            </div>
+          </td>
+        </tr>
+      </ng-container>
+    </tbody>
+  </table>
+  </div>
+</div>

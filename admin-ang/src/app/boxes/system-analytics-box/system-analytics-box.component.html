@@ -1,0 +1,19 @@
+<div class="analytics-card"
+     [style.width]="width"
+     [style.height]="height"
+     [style.background-color]="backgroundColor"
+     [style.border-radius]="borderRadius">
+
+  <h3>System Analytics Overview</h3>
+
+  <div *ngIf="loading()" class="loading-msg">Loading real backend data...</div>
+
+  <div class="chart-wrapper">
+    <canvas id="systemSummary"></canvas>
+  </div>
+
+  <div class="updated-time" *ngIf="!loading()">
+    Last updated: {{ lastUpdated }}
+  </div>
+
+</div>

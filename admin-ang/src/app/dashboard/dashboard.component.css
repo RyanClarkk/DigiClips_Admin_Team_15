@@ -1,0 +1,129 @@
+@import "@angular/material/prebuilt-themes/indigo-pink.css";
+
+.boxes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(min-content, min-content)); /* Automatically adjusts the number of columns */
+  gap: 20px; /* Spacing between the boxes */
+  padding: 20px;
+  overflow: hidden;
+}
+
+.box {
+  width: min-content;
+}
+
+.mat-select-panel {
+  z-index: 1000; /* Ensure it's above other content */
+}
+
+.mat-form-field {
+  margin: 0;  /* Remove margin */
+  padding: 0; /* Remove padding */
+  height: auto; /* Ensure it doesn't change the height */
+}
+
+.mat-form-field select {
+  height: 40px; /* Set a fixed height for the select box to fit the toolbar */
+}
+
+mat-toolbar {
+  height: 56px; /* Set a fixed height for the toolbar */
+  display: flex;
+  align-items: center; /* Vertically center items inside the toolbar */
+}
+
+mat-toolbar button {
+  margin-right: 10px;  /* Add some spacing between buttons */
+}
+
+.mat-form-field {
+  margin-left: auto; /* Align the form field to the right */
+  margin-right: 10px; /* Some space to the right of the toolbar */
+  height: 100%; /* Ensure it takes up available height */
+}
+
+.mat-select {
+  height: 100%; /* Make the select box fill the full height of the mat-form-field */
+  padding: 0 10px; /* Adjust padding to fit within the toolbar */
+}
+
+
+/* Floating dark mode toggle button styles */
+.dark-mode-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+  background-color: #6200ea;
+  color: white;
+  border-radius: 50%;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.help-button {
+  margin-left: auto;  /* This pushes the button to the far right */
+}
+
+.monitoring-grid {
+  margin: 24px 20px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.monitoring-card {
+  background: #4e5165;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  color: #e4e6eb;
+  font-family: "Inter", "Segoe UI", Roboto, sans-serif;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.monitoring-card h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.monitoring-card p {
+  margin: 0 0 8px;
+  color: #d0d3db;
+  font-size: 14px;
+}
+
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+  gap: 10px;
+}
+
+.action-button {
+  background: #5c5f75;
+  color: #ffffff;
+  border: 1px solid #666a80;
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.action-button.secondary {
+  background: transparent;
+  color: #d0d3db;
+  border-color: #70748a;
+}
+
+@media (max-width: 1100px) {
+  .monitoring-grid {
+    grid-template-columns: 1fr;
+    margin: 16px;
+  }
+}

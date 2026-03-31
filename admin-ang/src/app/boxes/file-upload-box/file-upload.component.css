@@ -1,0 +1,79 @@
+.title {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #DBDFFE; /* Darker text color */
+  text-align: center;
+  padding-top: 5px;
+}
+
+.file-upload-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .file-input {
+    display: flex;
+    align-items: center;
+  }
+
+  .custom-file-upload {
+    width: 150px;
+    padding: 10px 20px;
+    background-color: #4e5165;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .custom-file-upload:hover {
+    background-color: #6b6e82;
+  }
+
+  input[type="file"] {
+    display: none;
+  }
+
+  .file-name {
+    margin-left: 10000px;
+    font-weight: bold;
+    color: #4e5165;
+    white-space: nowrap;
+  }
+
+  .upload-button {
+    width: 150px;
+    padding: 10px 20px;
+    background-color: #4e5165;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .upload-button:hover {
+    background-color: #6b6e82;
+  }
+
+  .upload-button:disabled {
+    background-color: #9a9ca6;
+    cursor: not-allowed;
+  }
+
+  .message {
+    margin-top: 10px;
+    font-weight: bold;
+    color: #4CAF50;
+    text-align: center;
+  }
+
+  .file-upload-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }

@@ -1,0 +1,123 @@
+/* Global styles */
+html, body {
+    height: 100%;
+    margin: 0;
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+  }
+  
+  /* Dark mode styles */
+  body.dark-mode {
+    background-color: #121212; /* Dark background for body */
+    color: white; /* Light text color */
+  }
+  
+  /* Dark mode navbar styles */
+  body.dark-mode .navbar-theme {
+    background-color: #333; /* Darken the navbar */
+  }
+  
+  body.dark-mode .navbar-theme button {
+    color: white; /* Change the text color of navbar buttons to white */
+  }
+  
+  /* If you have other text in the navbar, such as the title */
+  body.dark-mode .navbar-theme .navbar-header {
+    color: white; /* Change navbar header text to white */
+  }
+  
+  /* Light mode styles (default) */
+  body {
+    background-color: #f4f4f4; /* Light background for body */
+    color: black; /* Regular text color */
+  }
+  
+  body .navbar-theme {
+    background-color: #dbdada; /* Light navbar background */
+  }
+  
+  body .navbar-theme button {
+    color: black; /* Regular navbar button text color */
+  }
+  
+  /* Styles for dark mode on login page */
+  body.dark-mode .login-container .login-box {
+    background-color: #333; /* Dark background for the card */
+    color: white; /* Light text color for the form */
+  }
+  
+  body.dark-mode .login-container .login-box .mat-form-field {
+    background-color: #444; /* Darker input fields */
+  }
+  
+  body.dark-mode .login-container .login-box input,
+  body.dark-mode .login-container .login-box mat-checkbox {
+    background-color: #555; /* Input fields and checkbox background */
+    color: white; /* Text color for inputs */
+  }
+  
+  /* Button styles for dark mode */
+  body.dark-mode .login-container .login-box button {
+    background-color: #6200ea; /* Dark mode button background */
+    color: white; /* Button text color */
+  }
+  
+  /* Error message styles for dark mode */
+  body.dark-mode .login-container .login-box .bg-red-100 {
+    background-color: #550000; /* Darker red for error messages */
+    border-color: #cc0000; /* Red border */
+  }
+  
+  body.dark-mode .login-container .login-box .bg-red-100 span {
+    color: white; /* White text for error messages */
+  }
+  
+  body.dark-mode .login-container .login-box mat-checkbox .mat-checkbox-frame {
+    border-color: #ffffff; /* Checkbox border in dark mode */
+  }
+  
+  /* Styles for light mode on login page */
+  body:not(.dark-mode) .login-container .login-box {
+    background-color: #ffffff; /* Light background for the card */
+    color: black; /* Dark text color for the form */
+  }
+  
+  body:not(.dark-mode) .login-container .login-box .mat-form-field {
+    background-color: #f5f5f5; /* Lighter input fields */
+  }
+  
+  body:not(.dark-mode) .login-container .login-box input,
+  body:not(.dark-mode) .login-container .login-box mat-checkbox {
+    background-color: #fff; /* Input fields and checkbox background */
+    color: black; /* Text color for inputs */
+  }
+  
+  /* Light button styles */
+  body:not(.dark-mode) .login-container .login-box button {
+    background-color: #3f51b5; /* Light mode button background */
+    color: white; /* Button text color */
+  }
+  
+  /* Error message styles for light mode */
+  body:not(.dark-mode) .login-container .login-box .bg-red-100 {
+    background-color: #f8d7da; /* Lighter red for error messages */
+    border-color: #f5c6cb; /* Red border */
+  }
+  
+  body:not(.dark-mode) .login-container .login-box .bg-red-100 span {
+    color: black; /* Black text for error messages */
+  }
+  
+  /* Floating dark mode toggle button styles */
+  .dark-mode-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    background-color: #6200ea;
+    color: white;
+    border-radius: 50%;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

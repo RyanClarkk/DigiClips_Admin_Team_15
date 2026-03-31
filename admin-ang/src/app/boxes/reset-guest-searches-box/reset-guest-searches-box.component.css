@@ -1,0 +1,79 @@
+.box-container {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  color: white;
+}
+
+.box-header {
+  margin-bottom: 20px;
+}
+
+.box-header h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.box-content {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  justify-content: space-between;
+}
+
+.description {
+  margin-bottom: 30px;
+}
+
+.description p {
+  margin: 8px 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.action-container {
+  display: flex;
+  justify-content: center;
+  margin-top: auto;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+}
+
+mat-icon {
+  margin-right: 8px;
+}
+
+.error-message {
+  margin-top: 15px;
+  padding: 10px 15px;
+  background-color: rgba(255, 87, 87, 0.2);
+  border-left: 4px solid #ff5757;
+  border-radius: 4px;
+}
+
+.error-message mat-icon {
+  color: #ff5757;
+  vertical-align: middle;
+}
+
+.error-message p {
+  margin: 8px 0;
+}
+
+.troubleshooting {
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.troubleshooting ul {
+  margin-top: 5px;
+  padding-left: 20px;
+}
+
+.troubleshooting li {
+  margin-bottom: 5px;
+} 

@@ -1,0 +1,6 @@
+{
+    "Outage": ["SuperAdmin", "Admin"],
+    "High": ["Admin"],
+    "Medium": ["Admin"],
+    "Low": ["Admin"]
+}

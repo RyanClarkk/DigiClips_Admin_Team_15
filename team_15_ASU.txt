@@ -1,0 +1,50 @@
+# Fall 2025:  
+Team 15 focused on repairing, modernizing, and improving the DigiClips Administration system across both the frontend and backend.  
+Our primary goals were restoring broken features, updating analytics, improving user management, and providing a clearer development workflow for future teams.
+
+---
+
+## Frontend – Angular  
+- Rebuilt and fully restored the **System Analytics Overview** using Chart.js, including stacked bar graphs and live data updates.  
+- Updated and polished the **Search All Users** page (pagination, styling, consistent layout).  
+- Repaired and structured the **AI Media Insights** table for future analytics expansion.  
+- Standardized component styling across dashboards: borders, spacing, colors, and layout consistency.  
+- Improved overall UI/UX responsiveness and fixed multiple small visual issues passed down from prior semesters.
+
+---
+
+## Backend – Node.js  
+- Fixed authentication issues and restored functionality for admin login and role validation.  
+- Documented and repaired the Admins  and AdminRoles table structure for future teams.  
+- Added the ability to create new admin accounts (SuperAdmin, IT Manager, Customer Support, etc.) using bcrypt-hashed passwords and SQL inserts.  
+- Corrected API routes used by the dashboard, including analytics data, station statistics, and media insights endpoints.  
+- Improved backend service reliability and fixed connection logic related to DigiClips VPN + MySQL access.
+
+---
+
+## Development Environment Improvements  
+- Documented the full setup process for Node.js, Angular CLI, MySQL, and project dependencies.  
+- Provided clear instructions for running the frontend (`ng serve`) and backend (`node src/indexDev.js`).  
+- Added instructions for generating hashed passwords and inserting new Admin users through MySQL.  
+- Troubleshot and fixed VPN connectivity issues required for accessing the DigiClips production database.  
+- Cleaned up old MySQL admin accounts and standardized valid role IDs for login consistency.
+
+---
+
+## Recommended Future Work  
+- Build a frontend Admin Account Creation UI** (no more manual SQL).  
+- Migrate backend MySQL driver to mysql to support newer authentication protocols.  
+- Implement a production-ready system using systemd + nginx + PM2 instead of dev mode.  
+- Expand analytics to support more error tracking and per-station metrics.  
+- Improve logging, notification routing, and server performance.
+
+---
+
+## Team Contact (Fall 2025 – Team 15)  
+
+- Ryan Clark    - raclar17@asu.edu
+- Raejae Soiha  – rsoiha@asu.edu 
+- Rey Beltran Espinoza - rhbeltra@asu.edu
+- Joshua Nguyen - tnguy225@asu.edu
+
+

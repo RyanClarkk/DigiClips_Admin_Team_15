@@ -1,0 +1,119 @@
+<div class="email-alerts-card" [class.embedded]="embedded">
+  <div class="card-header" *ngIf="!embedded">
+    <div>
+      <h3>Email Alerts (Subscribers Only)</h3>
+      <p>Review saved options and configure alert delivery.</p>
+    </div>
+    <a class="options-link" routerLink="/option">Edit Options</a>
+  </div>
+
+  <div class="card-body">
+    <div class="warning-banner" *ngIf="optionsDirty">
+      Media options have changed. Review and update Email Alerts.
+    </div>
+    <div class="section">
+      <h4>Saved Options</h4>
+      <div class="options-summary" *ngIf="mediaOptions; else noOptions">
+        <p><strong>Media Types:</strong> {{ mediaOptions.mediaTypes.join(', ') }}</p>
+        <p><strong>Start Date:</strong> {{ mediaOptions.startDate || 'Not set' }}</p>
+        <p><strong>End Date:</strong> {{ mediaOptions.endDate || 'Not set' }}</p>
+        <p><strong>Time Zone:</strong> {{ mediaOptions.timeZone }}</p>
+      </div>
+      <ng-template #noOptions>
+        <p class="warning">No options found. Please save options before creating alerts.</p>
+      </ng-template>
+    </div>
+
+    <div class="section">
+      <h4>Alert Configuration</h4>
+      <div class="field-row">
+        <label>
+          Alert Keywords
+          <input type="text" [(ngModel)]="keywords" placeholder="Enter keywords..." />
+        </label>
+
+        <label>
+          Subjects of Interest
+          <input type="text" [(ngModel)]="subjects" placeholder="Ex: Politics, Sports, Weather" />
+        </label>
+
+        <label>
+          Frequency
+          <select [(ngModel)]="frequency">
+            <option value="Instant">Instant</option>
+            <option value="Daily">Daily</option>
+            <option value="Weekly">Weekly</option>
+          </select>
+        </label>
+      </div>
+      <div class="card-actions-inline">
+        <button class="save-button secondary" (click)="sendTestAlert()" [disabled]="testSending">
+          {{ testSending ? 'Sending Test...' : 'Send Test Alert Now' }}
+        </button>
+      </div>
+      <p class="recipient-preview">
+        Test recipient: <strong>{{ recipientEmail || 'Not available (please log in again)' }}</strong>
+      </p>
+      <p class="recipient-preview" *ngIf="testHttpStatus !== null">
+        Test API status: <strong>{{ testHttpStatus }}</strong>
+        <span *ngIf="testResponseDetails"> - {{ testResponseDetails }}</span>
+      </p>
+    </div>
+
+    <div class="section" *ngIf="lastSentAt || lastSendStatus || lastSendError">
+      <h4>Last Delivery Status</h4>
+      <div class="options-summary">
+        <p *ngIf="lastSentAt"><strong>Last Sent:</strong> {{ lastSentAt | date:'medium' }}</p>
+        <p *ngIf="lastSendStatus"><strong>Status:</strong> {{ displayStatus(lastSendStatus) }}</p>
+        <p *ngIf="lastSendError"><strong>Error:</strong> {{ lastSendError }}</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <h4>Delivery History</h4>
+        <button class="clear-btn"
+                (click)="clearHistory()"
+                [disabled]="clearingHistory || deliveryHistory.length === 0">
+          {{ clearingHistory ? 'Clearing...' : 'Clear History' }}
+        </button>
+      </div>
+      <div class="options-summary" *ngIf="deliveryHistory.length > 0; else noHistory">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Status</th>
+              <th>Severity</th>
+              <th>Host</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of deliveryHistory | slice:0:10">
+              <td>{{ item.sentAt | date:'short' }}</td>
+              <td>{{ displayStatus(item.status) }}</td>
+              <td>{{ item.severity }}</td>
+              <td>{{ item.host }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ng-template #noHistory>
+        <p class="warning">No delivery history yet.</p>
+      </ng-template>
+    </div>
+
+    <div class="messages embedded-messages" *ngIf="embedded">
+      <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+      <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+    </div>
+  </div>
+
+  <div class="card-footer" *ngIf="!embedded">
+    <div class="messages">
+      <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+      <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+    </div>
+    <button class="save-button" (click)="saveAlert()">Save Alert</button>
+  </div>
+</div>

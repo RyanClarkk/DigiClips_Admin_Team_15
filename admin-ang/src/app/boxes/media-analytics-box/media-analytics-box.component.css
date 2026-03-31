@@ -1,0 +1,168 @@
+/* ================================
+   Outer card — size comes from dashboard
+================================ */
+
+.analytics-card {
+  width: 100%;
+  height: 100%;                 /* height set by dashboard via Input */
+  background-color: #4e5165;
+  border-radius: 15px;
+  padding: 16px;
+  box-sizing: border-box;
+  color: white;
+  font-family: "Inter", sans-serif;
+
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;             /* nothing can spill outside the box */
+}
+
+/* Header (title + refresh button) */
+.analytics-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex: 0 0 auto;
+  margin-bottom: 8px;
+}
+
+.analytics-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.analytics-header button {
+  background-color: #6b6f87;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  color: #fff;
+  cursor: pointer;
+}
+.analytics-header button:hover {
+  background-color: #7c80a0;
+}
+
+/* ================================
+   Scroll area for all charts
+================================ */
+
+.analytics-scroll {
+  flex: 1 1 auto;               /* take remaining height */
+  overflow-y: auto;             /* 🔥 scroll INSIDE the card */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-right: 6px;           /* leave room for scrollbar */
+}
+
+/* Each chart block */
+.chart-box {
+  background-color: #5b5f75;
+  border-radius: 10px;
+  padding: 10px;
+  cursor: pointer;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  flex: 0 0 auto;
+}
+
+/* Chart titles */
+.chart-box h4,
+.keywords-section h4 {
+  margin: 0 0 4px;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+/* Very important: cap canvas height so donut doesn't eat everything */
+.chart-box canvas {
+  width: 100% !important;
+  height: 180px !important;     /* 🔥 fixed chart height */
+}
+
+/* ================================
+   Keywords
+================================ */
+
+.keywords-section {
+  background-color: #5b5f75;
+  border-radius: 10px;
+  padding: 10px;
+  flex: 0 0 auto;
+}
+
+.keywords-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  max-height: 120px;
+  overflow-y: auto;             /* scroll if lots of keywords */
+}
+
+.keyword-chip {
+  background-color: #6a6e8e;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+}
+
+/* ================================
+   Modal styling
+================================ */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 9;
+}
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 80%;
+  max-width: 700px;
+  background: #fff;
+  color: #333;
+  transform: translate(-50%, -50%);
+  border-radius: 12px;
+  padding: 20px;
+  z-index: 10;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.modal-header button {
+  border: none;
+  background: #e0e0e0;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+}
+
+.modal-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.modal-body th,
+.modal-body td {
+  border: 1px solid #ccc;
+  padding: 6px 8px;
+  text-align: left;
+}

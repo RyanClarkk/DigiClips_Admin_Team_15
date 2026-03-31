@@ -1,0 +1,76 @@
+<div class="banner">
+  <h1 class="banner-text">DigiClips Administration</h1>
+</div>
+
+<div class="login-container">
+  <mat-card class="login-box">
+    <mat-card-content class="p-6 space-y-6">
+      <h2 class="text-2xl font-semibold text-center">Login</h2>
+      <form (ngSubmit)="login()" class="space-y-4" aria-labelledby="login-form">
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label for="email">Email</mat-label>
+          <input id="email" matInput type="email" [(ngModel)]="email" name="email" placeholder="Enter your email" required>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label for="password">Password</mat-label>
+          <input id="password" matInput type="password" [(ngModel)]="password" name="password" placeholder="Enter your password" required>
+        </mat-form-field>
+
+        <div *ngIf="errorMessage" class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
+          <div class="flex items-center">
+            <mat-icon class="mr-2">error</mat-icon>
+            <span>{{errorMessage}}</span>
+          </div>
+        </div>
+
+        <mat-checkbox [(ngModel)]="rememberMe" name="rememberMe">Remember me</mat-checkbox>
+
+        <div class="mt-4">
+          <button mat-raised-button color="primary" type="submit" class="w-full">
+            Login
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<!-- <div class="banner">
+  <h1 class="banner-text">DigiClips Administration</h1>
+</div>
+
+<button mat-fab class="dark-mode-toggle" (click)="toggleDarkMode()">
+  <mat-icon>{{ darkMode ? 'light_mode' : 'dark_mode' }}</mat-icon>
+</button>
+
+<div class="login-container">
+  <mat-card class="login-box">
+    <mat-card-content class="p-6 space-y-6">
+      <h2 class="text-2xl font-semibold text-center text-gray-800">Login</h2>
+      <form (ngSubmit)="login()" class="space-y-4" aria-labelledby="login-form">
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label for="email">Email</mat-label>
+          <input id="email" matInput type="email" [(ngModel)]="email" name="email" placeholder="Enter your email" required>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label for="password">Password</mat-label>
+          <input id="password" matInput type="password" [(ngModel)]="password" name="password" placeholder="Enter your password" required>
+        </mat-form-field>
+        <div *ngIf="errorMessage" class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
+          <div class="flex items-center">
+            <mat-icon class="mr-2">error</mat-icon>
+            <span>{{errorMessage}}</span>
+          </div>
+        </div>
+        <mat-checkbox [(ngModel)]="rememberMe" name="rememberMe">Remember me</mat-checkbox>
+        <div class="mt-4" style="margin-top: 10px;"> 
+          <button mat-raised-button color="primary" type="submit" class="w-full">
+            Login
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>-->
+

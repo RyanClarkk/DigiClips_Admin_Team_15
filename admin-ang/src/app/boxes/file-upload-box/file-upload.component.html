@@ -1,0 +1,21 @@
+<div class="box" [ngStyle]="{
+  'width': width,
+  'height': height,
+  'background-color': backgroundColor,
+  'border-radius': borderRadius
+}">
+  <h3 class="title">Upload Config</h3>
+  <div class="file-upload-container">
+    <div class="file-input">
+      <label for="fileInput" class="custom-file-upload">
+        Choose File
+      </label>
+      <input id="fileInput" type="file" (change)="onFileSelected($event)" accept=".config, .json" />
+      <span class="file-name" *ngIf="selectedFile">{{ selectedFile?.name }}</span>
+    </div>
+    <button class="upload-button" (click)="onUpload()" [disabled]="!selectedFile">
+      Upload File
+    </button>
+    <p class="message" *ngIf="message">{{ message }}</p>
+  </div>
+</div>

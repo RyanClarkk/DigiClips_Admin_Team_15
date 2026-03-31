@@ -1,0 +1,12 @@
+USE dc;
+
+INSERT INTO Admins (email, password, firstName, lastName, role, last_login, status)
+VALUES (
+  'your-email-here',
+  'your-hash-here',
+  'FirstName', 'LastName', 4,  -- Administrator (ID Customer support = 4, Student Administrator = 22, IT Manager = 23, Data Analyst = 24 ) pick any number you like
+  NULL,
+  'active'
+);
+
+

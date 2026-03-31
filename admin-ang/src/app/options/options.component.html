@@ -1,0 +1,56 @@
+<div class="options-card" [class.embedded]="embedded">
+  <div class="card-header" *ngIf="!embedded">
+    <div>
+      <h3>Media Monitoring Options</h3>
+      <p>Choose media types, date range, and time zone for monitoring.</p>
+    </div>
+    <a class="back-link" routerLink="/search" aria-label="Back to search">← Back</a>
+  </div>
+
+  <div class="card-body">
+    <div class="section">
+      <h4>Media Types</h4>
+      <div class="media-grid">
+        <label class="media-option" *ngFor="let media of mediaTypes">
+          <input type="checkbox" [(ngModel)]="media.selected" (ngModelChange)="onOptionsChange()" />
+          <span>{{ media.label }}</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="section">
+      <h4>Date Range</h4>
+      <div class="field-row">
+        <label>
+          Start Date
+          <input type="date" [(ngModel)]="startDate" (ngModelChange)="onOptionsChange()" />
+        </label>
+        <label>
+          End Date
+          <input type="date" [(ngModel)]="endDate" (ngModelChange)="onOptionsChange()" />
+        </label>
+        <label>
+          Time Zone
+          <select [(ngModel)]="timeZone" (ngModelChange)="onOptionsChange()">
+            <option *ngFor="let tz of timeZones" [value]="tz">{{ tz }}</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="messages embedded-messages" *ngIf="embedded">
+      <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+      <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+    </div>
+  </div>
+
+  <div class="card-footer" *ngIf="!embedded">
+    <div class="messages">
+      <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+      <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+    </div>
+    <button class="save-button" (click)="saveOptions()" [disabled]="isSaving">
+      {{ isSaving ? 'Saving...' : 'Save Options' }}
+    </button>
+  </div>
+</div>

@@ -1,0 +1,77 @@
+<!-- help-dialog.component.html -->
+<h2 mat-dialog-title>Help Information</h2>
+<mat-dialog-content>
+  <div>
+    <button mat-button (click) = "openSection(section)" class = "section-button" *ngFor = "let section of sections">{{ section }}</button>
+  </div>
+
+  <ng-content>
+    <br>
+    <h2>{{ currentSection }}</h2>
+    <div *ngIf = "currentSection == 'Overview'">
+      <p>The Dashboard Preset dropdown in the top left can be used to select a dashboard preset, allowing you to view components related to a specific task.</p>
+      <ul>
+        <li>To view all available components at once, set the dashboard preset to <u>Show All</u>.</li>
+        <li *ngIf = "auth.hasPermission('customerSupport')">
+          To verify or block users, set the dashboard preset to <u>Customer Support</u>.
+        </li>
+        <li *ngIf = "auth.hasPermission('backendAnalyst')">
+          To view machine errors or status, set the dashboard preset to <u>Backend Analyst</u>.
+        </li>
+        <li *ngIf = "auth.hasPermission('graphs')">
+          To view graphs of machine and media errors, set the dashboard preset to <u>Graphs</u>.
+        </li>
+        <li *ngIf = "auth.hasPermission('manageAdministrators')">
+          To view, add, or delete adminstrators or change administrator permissions, set the dashboard preset to <u>Manage Adminstrators</u>.
+        </li>
+      </ul>
+      <p>Check the associated help tabs for information regarding the components in each category.</p>
+      <p>Available components and presets depend on your administrator role, which is displayed in the top right, next to your name.</p>
+      <p>To log out, click the button in the top right.</p>
+    </div>
+    <div *ngIf = "currentSection == 'Customer Support'">
+      <p>This help section is a work in progress.</p>
+    </div>
+    <div *ngIf = "currentSection == 'Backend Analyst'">
+      <p>This help section is a work in progress.</p>
+    </div>
+    <div *ngIf = "currentSection == 'Graphs'">
+      <p>This help section is a work in progress.</p>
+    </div>
+    <div *ngIf = "currentSection == 'Manage Administrators'">
+      <p><b>Warning: </b><i>Be very careful when granting a user or role the Manage Administrators permission. Only give this permission to trusted individuals.</i></p>
+      <p>The <u>Manage Administrators</u> table allows you to view and edit the list of current administrators and their associated roles.</p>
+      <ul>
+        <li>To add a new administrator, click the <u>Add New</u> button below the table. This will open a form with inputs for the email, first and last name, temporary password, and initial role.</li>
+        <li>To change an administrator's role, click the dropdown in the Edit Role column.</li>
+        <li>To mark an administrator for deletion, click the button in the Delete column.</li>
+      </ul>
+      <p>The <u>Manage Roles</u> table allows you to view and edit the list of roles and their permissions.</p>
+      <ul>
+        <li>To add a new role, click the <u>Add New</u> button below the table. This will add a new role with no permissions to the list.</li>
+        <li>To change the name of a role, modify the text in the Role Name input field.</li>
+        <li>To change the permissions for a role, modify the comma-separated list of role permissions in the Edit Permissions input field. (This interface will be updated in the future.)</li>
+        <li>To mark a role for deletion, click the button in the Delete column.</li>
+      </ul>
+      <p>To prevent accidental modification to the tables, changes will not be saved untiil you click the <u>Submit Admin Changes</u> or <u>Submit Role Changes</u> button below the corresponding table.</p>
+      <p>There are two special roles that cannot be modified: <u>Unauthorized</u> and <u>Super Administrator</u>.</p>
+      <ul>
+        <li>The <u>Unauthorized</u> role inherently has no permissions. It is the default role given to new administrators to prevent accidentally granting them access to certain components. It can also be used to temporarily revoke an administrator's access to the system without permanently removing them from the list of administrators.</li>
+        <li>The <u>Super Administrator</u> role inherently has every permission. It cannot be selected in the table. Super administrators can manage all other administrators, and cannot be deleted or have their permissions changed by other administrators.</li>
+      </ul>
+    </div>
+  </ng-content>
+    
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button mat-button mat-dialog-close>Close</button>
+</mat-dialog-actions>
+
+<!-- Alternate Formatting
+  <p>Here are some helpful tips for using the site:</p>
+  <ul>
+    <li>Tip 1: How to log in.</li>
+    <li>Tip 2: How to navigate the dashboard.</li>
+    <li>Tip 3: How to manage your settings.</li>
+  </ul>
+-->

@@ -1,0 +1,53 @@
+<div class="box" [ngStyle]="{
+    'width': width,
+    'height': height,
+    'background-color': backgroundColor,
+    'border-radius': borderRadius
+  }">
+  
+  
+  <h3 class="title">User Verification Table</h3>
+
+ <!--- <div class="sort-container">
+	<label for="sortOptions">Sort By:</label>
+	<select id="sortOptions" (change)="sortUsers($event.target.value)">
+		<option value="default">Default</option>
+		<option value="firstName">First Name (A-Z)</option>
+		<option value="lastName">Last Name (A-Z)</option>
+	</select>
+  </div> -->
+
+  <div class="table-container">
+	<table id="accountTable" class="status-table">
+		<thead class="status-table-header">
+			<tr>
+				<th style="width: 15%;">Verify</th>
+         		<th style="width: 15%;">Delete</th>
+          		<th style="width: 20%;">Email</th>
+          		<th style="width: 25%;">First Name</th>
+          		<th style="width: 25%;">Last Name</th>
+			</tr>
+		</thead>
+		<tbody>
+			<ng-container *ngFor="let account of accountResults; let i = index">
+				<tr (click)="rowClick(account)" style="border-top: 1px solid #DEDFFE;">
+					<td>
+						<input type="checkbox" [checked]="account.accept" (click)="checkboxClick($event, account)" />
+					</td>
+					<td>
+						<input type="checkbox" [checked]="account.delete" (click)="checkboxClickDelete($event, account)" />
+					</td>
+					<td>{{ account.email }}</td>
+					<td>{{ account.firstName }}</td>
+					<td>{{ account.lastName }}</td>
+				</tr>
+			</ng-container>
+		</tbody>
+	</table>
+</div>
+</div>
+<div class="button-container">
+	<button (click)="verify()" class="btn btn-outline-primary submit-button">
+		Submit User Changes
+	</button>
+</div>

@@ -1,0 +1,77 @@
+.box {
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.title {
+  color: white;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.form-container {
+  color: white;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+input {
+  width: 100%;
+  padding: 8px;
+  border-radius: 4px;
+  border: none;
+}
+
+.button-container {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.upload-button {
+  background-color: #9fa2b4;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.upload-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.message {
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.success-message {
+  background-color: #4caf50;
+  color: white;
+}
+
+.error-message {
+  background-color: #f44336;
+  color: white;
+}
+
+input {
+  width: 90%; /* shrink width a bit for better centering */
+  margin: 0 auto; /* centers the input inside its container */
+  display: block; /* makes margin auto work */
+}
+
+.button-container {
+  text-align: center;
+}

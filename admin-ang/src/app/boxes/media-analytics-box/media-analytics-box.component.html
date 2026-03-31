@@ -1,0 +1,93 @@
+<div class="analytics-card">
+
+  <!-- Header -->
+  <div class="analytics-header">
+    <h3>AI Media Insights</h3>
+    <button (click)="refresh()">Refresh</button>
+  </div>
+
+  <!-- Scrollable content -->
+  <div class="analytics-scroll">
+
+    <!-- SENTIMENT (DOUGHNUT) -->
+    <div class="chart-box" (click)="openModal('sentiment')">
+      <h4>Sentiment Overview</h4>
+      <div class="chart-container">
+        <canvas
+          baseChart
+          [data]="doughnutData"
+          [options]="doughnutOpts"
+          type="doughnut">
+        </canvas>
+      </div>
+    </div>
+
+    <!-- TREND (LINE) -->
+    <div class="chart-box" (click)="openModal('trend')">
+      <h4>Trend Over Time</h4>
+      <div class="chart-container">
+        <canvas
+          baseChart
+          [data]="lineData"
+          [options]="lineOpts"
+          type="line">
+        </canvas>
+      </div>
+    </div>
+
+    <!-- STATION (BAR) -->
+    <div class="chart-box" (click)="openModal('station')">
+      <h4>Mentions by Station</h4>
+      <div class="chart-container">
+        <canvas
+          baseChart
+          [data]="barData"
+          [options]="barOpts"
+          type="bar">
+        </canvas>
+      </div>
+    </div>
+
+    <!-- KEYWORDS -->
+    <div class="keywords-box" (click)="openModal('keywords')">
+      <h4>Top Keywords</h4>
+      <div class="keywords-list">
+        <span *ngFor="let k of topKeywords" class="keyword-chip">
+          {{ k.term }} ({{ k.count }})
+        </span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Modal Backdrop -->
+  <div class="modal-backdrop" *ngIf="showModal" (click)="closeModal()"></div>
+
+  <!-- Modal -->
+  <div class="modal" *ngIf="showModal">
+    <div class="modal-header">
+      <h3>{{ modalTitle }}</h3>
+      <button (click)="closeModal()">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <table *ngIf="modalRows?.length; else noData">
+        <thead>
+          <tr>
+            <th *ngFor="let col of modalColumns">{{ col }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of modalRows">
+            <td *ngFor="let col of modalColumns">{{ row[col] }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <ng-template #noData>
+        <p>No data available.</p>
+      </ng-template>
+    </div>
+  </div>
+
+</div>

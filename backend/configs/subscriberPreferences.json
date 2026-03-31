@@ -1,0 +1,66 @@
+{
+  "users": {
+    "raejae@asu.edu": {
+      "options": {
+        "mediaTypes": [
+          "Television",
+          "Radio",
+          "Newspaper"
+        ],
+        "startDate": "",
+        "endDate": "",
+        "timeZone": "UTC"
+      },
+      "updatedAt": "2026-02-13T01:01:25.034Z",
+      "alert": {
+        "keywords": "NFL",
+        "subjects": "Sport",
+        "frequency": "Daily",
+        "options": {
+          "mediaTypes": [
+            "Television",
+            "Newspaper"
+          ],
+          "startDate": "2026-02-10",
+          "endDate": "2026-02-12",
+          "timeZone": "UTC"
+        },
+        "savedAt": "2026-02-12T19:11:07.248Z",
+        "lastSentAt": "2026-02-12T19:11:33.073Z",
+        "lastSendStatus": "simulated",
+        "lastSendError": "SMTP auth failed; recorded as demo send.",
+        "lastEventSignature": null,
+        "deliveryHistory": []
+      }
+    },
+    "test@asu.edu": {
+      "options": {
+        "mediaTypes": [
+          "Newspaper"
+        ],
+        "startDate": "2026-02-09",
+        "endDate": "2026-02-12",
+        "timeZone": "UTC"
+      },
+      "alert": {
+        "keywords": "",
+        "frequency": "Instant",
+        "options": {
+          "mediaTypes": [
+            "Newspaper"
+          ],
+          "startDate": "2026-02-09",
+          "endDate": "2026-02-12",
+          "timeZone": "UTC"
+        },
+        "savedAt": "2026-02-12T05:21:09.192Z",
+        "lastSentAt": null,
+        "lastSendStatus": null,
+        "lastSendError": null,
+        "lastEventSignature": null,
+        "deliveryHistory": []
+      },
+      "updatedAt": "2026-02-12T05:21:09.192Z"
+    }
+  }
+}
